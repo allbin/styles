@@ -100,14 +100,15 @@ const CheckBox = React.forwardRef<HTMLDivElement, CheckboxProps>(
   ) => {
     const handleKeyDown = React.useCallback(
       (event: React.KeyboardEvent<HTMLButtonElement>) => {
+        // Radix toggles on Space only; Enter is accepted too. Clicking lets
+        // Radix toggle its own state, so controlled and uncontrolled boxes both
+        // report the new value through onCheckedChange, just as a mouse click.
         if ((event.code === 'Space' || event.code === 'Enter') && !disabled) {
           event.preventDefault();
-          props.onClick?.();
-          props.onChange?.(event);
-          props.onCheckedChange?.(checked || 'indeterminate');
+          event.currentTarget.click();
         }
       },
-      [disabled, props, checked],
+      [disabled],
     );
 
     return (
