@@ -9,12 +9,7 @@ import tseslint from 'typescript-eslint';
 
 export default defineConfig(
   {
-    ignores: [
-      'dist/**',
-      'postcss.config.cjs',
-      'prettier.config.cjs',
-      'vitest.setup.ts',
-    ],
+    ignores: ['dist/**', 'postcss.config.cjs', 'prettier.config.cjs'],
   },
   {
     files: ['**/*.{ts,tsx}'],
@@ -44,6 +39,13 @@ export default defineConfig(
         'warn',
         { allowConstantExport: true },
       ],
+    },
+  },
+  {
+    // Test code is never hot-reloaded.
+    files: ['src/test/**', '**/*.test.{ts,tsx}'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
     },
   },
 );
