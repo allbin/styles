@@ -441,10 +441,9 @@ const Dropdown = React.forwardRef<DropdownHandle, DropdownProps>(
 
     return (
       <div
-        className={cn(
-          'relative flex w-full',
-          dropDownWidth && `w-[${dropDownWidth}]`,
-        )}
+        className="relative flex w-full"
+        // Inline, since Tailwind can't generate a class built at runtime.
+        style={dropDownWidth ? { width: dropDownWidth } : undefined}
         ref={dropdownRef}
         onBlur={handleBlur}
       >
@@ -465,7 +464,6 @@ const Dropdown = React.forwardRef<DropdownHandle, DropdownProps>(
           data-tooltip-variant={'error'}
           className={cn(
             dropdownVariants({ variant, disabled, error }),
-            dropDownWidth && `w-[${dropDownWidth}]`,
             className,
           )}
           ref={fieldRef}
