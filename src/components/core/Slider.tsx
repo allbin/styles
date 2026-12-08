@@ -40,7 +40,7 @@ const Slider: React.FC<SliderProps> = ({
           data-tooltip-id={id}
           data-tooltip-content={tooltip}
           htmlFor={id}
-          className="mb-1 ml-[7px] block text-sm font-medium leading-6 text-primary-900"
+          className="mb-1 ml-[7px] block text-sm leading-6 font-medium text-primary-900"
         >
           {label}
         </label>
@@ -55,7 +55,7 @@ const Slider: React.FC<SliderProps> = ({
         step={step || 0.001}
         onValueChange={(value) => onChange(value)}
         className={cn(
-          'group relative flex w-full cursor-pointer touch-none select-none items-center py-1',
+          'group relative flex w-full cursor-pointer touch-none items-center py-1 select-none',
           disabled && 'cursor-default',
         )}
         disabled={disabled}
@@ -64,13 +64,13 @@ const Slider: React.FC<SliderProps> = ({
         <Track
           className={cn(
             'relative h-2 w-full grow overflow-hidden rounded-full bg-primary-300 group-hover:bg-primary-400',
-            disabled && '!bg-gray-300',
+            disabled && 'bg-gray-300!',
           )}
         >
           <Range
             className={cn(
               'absolute h-full bg-primary-600 group-hover:bg-primary-700',
-              disabled && '!bg-gray-400',
+              disabled && 'bg-gray-400!',
             )}
           />
         </Track>
@@ -79,9 +79,9 @@ const Slider: React.FC<SliderProps> = ({
             <Thumb
               key={i}
               className={cn(
-                'block size-5 rounded-full border-2 border-primary-500 bg-primary-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 group-hover:size-6 group-active:bg-primary-600',
+                'block size-5 rounded-full border-2 border-primary-500 bg-primary-100 transition-colors group-hover:size-6 group-active:bg-primary-600 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50',
                 disabled &&
-                  'border-gray-300 bg-gray-300 ring-gray-300 ring-offset-gray-300 focus:ring-0 group-hover:size-5 group-active:bg-gray-300',
+                  'border-gray-300 bg-gray-300 ring-gray-300 ring-offset-gray-300 group-hover:size-5 group-active:bg-gray-300 focus:ring-0',
               )}
             />
           ),

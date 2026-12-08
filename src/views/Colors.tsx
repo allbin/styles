@@ -2,7 +2,7 @@ import React from 'react';
 
 const Colors: React.FC = () => {
   return (
-    <div className="mx-auto flex max-w-[900px] flex-col gap-5 text-text-900">
+    <div className="mx-auto flex max-w-225 flex-col gap-5 text-text-900">
       <p>
         Color picker/generator:{' '}
         <a href="https://www.realtimecolors.com/">

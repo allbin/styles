@@ -41,8 +41,8 @@ const dropdownVariants = cva(
     'transition-colors',
     'rounded-md',
     'active:opacity-80',
-    'focus:outline-none',
-    'focus-visible:outline-none',
+    'focus:outline-hidden',
+    'focus-visible:outline-hidden',
     'focus-visible:ring-2',
     'focus-visible:ring-inset',
     'focus-visible:ring-primary-600',
@@ -141,7 +141,7 @@ export interface BaseProps
   optionsContainerMaxHeight?: string;
   dropDownWidth?: string;
   options: OptionsProps[];
-  containerRef?: React.RefObject<HTMLElement>;
+  containerRef?: React.RefObject<HTMLElement | null>;
   preventReselect?: boolean;
 }
 
@@ -425,7 +425,7 @@ const Dropdown = React.forwardRef<DropdownHandle, DropdownProps>(
     const renderSelectedValue = (): React.ReactNode => {
       if (selectedValues.length === 0) {
         return (
-          <span className="pr-1 font-light italic text-text-700">
+          <span className="pr-1 font-light text-text-700 italic">
             {/* pr-1 to prevent text from being cut off */}
             {placeholder}
           </span>
@@ -450,7 +450,7 @@ const Dropdown = React.forwardRef<DropdownHandle, DropdownProps>(
         {label && (
           <label
             id={`${id}-label`}
-            className="absolute bottom-full left-0 block pb-1 text-base font-medium leading-4 text-text-900"
+            className="absolute bottom-full left-0 block pb-1 text-base leading-4 font-medium text-text-900"
           >
             {label}
           </label>
@@ -505,7 +505,7 @@ const Dropdown = React.forwardRef<DropdownHandle, DropdownProps>(
             role="listbox"
             aria-multiselectable={multiSelect}
             className={cn(
-              'absolute z-50 flex w-full flex-col overflow-y-auto overflow-x-hidden overscroll-contain rounded-md border border-background-300 bg-background-100 p-2 shadow-lg',
+              'absolute z-50 flex w-full flex-col overflow-x-hidden overflow-y-auto overscroll-contain rounded-md border border-background-300 bg-background-100 p-2 shadow-lg',
               placeAbove ? 'bottom-full' : 'top-full',
               className,
             )}
@@ -539,7 +539,7 @@ const Dropdown = React.forwardRef<DropdownHandle, DropdownProps>(
               </div>
             )}
             {options.length === 0 && (
-              <span className="text-sm italic text-text-700">
+              <span className="text-sm text-text-700 italic">
                 <FormattedMessage
                   id="dropdown.no_options"
                   defaultMessage="No options available"
@@ -584,8 +584,8 @@ const Dropdown = React.forwardRef<DropdownHandle, DropdownProps>(
                     op.category ? null : handleChange(op as OptionsType)
                   }
                   className={cn(
-                    'flex cursor-pointer items-center rounded-md px-2 py-1.5 text-text-900 hover:bg-primary-300 focus:outline-none',
-                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-600 active:opacity-80',
+                    'flex cursor-pointer items-center rounded-md px-2 py-1.5 text-text-900 hover:bg-primary-300 focus:outline-hidden',
+                    'focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:outline-hidden focus-visible:ring-inset active:opacity-80',
                     op.id && selectedIds.includes(op.id)
                       ? 'bg-primary-500 text-contrast-primary'
                       : '',

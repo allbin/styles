@@ -1,7 +1,5 @@
 /* INFO:
-// Place <Toast/> component in App.tsx
-// Also import CSS in App.tsx (needed to make toast work)
-import 'react-toastify/dist/ReactToastify.min.css';
+// Place <Toast/> component in App.tsx (react-toastify injects its own CSS)
 // Import and use toast() from ./useToast.ts to use toast.
 import { toast } from './useToast';
 const App: React.FC = () => {
@@ -63,8 +61,7 @@ const Toast: React.FC<ToastProps> = (props) => {
       newestOnTop={true}
       autoClose={5000}
       position="bottom-right"
-      className={cn('flex flex-col gap-2')}
-      bodyClassName="flex"
+      className={cn('flex flex-col gap-2 p-1 max-[480px]:p-0')}
       {...specialProps}
       closeButton={({ closeToast, type }) => (
         <button
@@ -82,10 +79,13 @@ const Toast: React.FC<ToastProps> = (props) => {
           </div>
         </button>
       )}
+      // Replaces react-toastify's default toast classes, so the width they set
+      // (--toastify-toast-width, less the container padding) is set here.
       toastClassName={(context) =>
         cn(
+          'w-78 max-[480px]:w-full',
           contextClass[context?.type || 'default'],
-          'flex p-1 min-h-11 rounded-md shadow-[0_0_0_1px_#fff] justify-between overflow-hidden',
+          'flex min-h-11 justify-between overflow-hidden rounded-md p-1 shadow-[0_0_0_1px_#fff]',
         )
       }
       {...props}
@@ -105,7 +105,8 @@ export const ToastMsg: React.FC<ToastMsgProps> = ({
   icon,
 }) => {
   return (
-    <div className="flex items-start gap-1">
+    // Padding and sizing that react-toastify's toast body wrapper gave before v11.
+    <div className="my-auto flex flex-1 items-start gap-1 p-1.5">
       <span className="flex size-fit">{icon}</span>
       <span className="flex flex-col">
         <p className="leading-relaxed">{title}</p>

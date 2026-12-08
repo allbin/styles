@@ -32,17 +32,17 @@ const Select: React.FC<SelectProps> = ({
       {({ open }) => (
         <div className="relative grow">
           {label && (
-            <Listbox.Label className="mb-1 block text-sm font-medium leading-6 text-text-900">
+            <Listbox.Label className="mb-1 block text-sm leading-6 font-medium text-text-900">
               {label}
             </Listbox.Label>
           )}
-          <div className="inline-flex w-full divide-x divide-primary-600 rounded-md shadow-sm">
-            <div className="inline-flex grow items-center gap-x-1.5 rounded-l-md bg-primary-500 px-3 py-2 text-contrast-primary shadow-sm">
+          <div className="inline-flex w-full divide-x divide-primary-600 rounded-md shadow-xs">
+            <div className="inline-flex grow items-center gap-x-1.5 rounded-l-md bg-primary-500 px-3 py-2 text-contrast-primary shadow-xs">
               <p className="text-sm font-semibold">
                 {selected_option?.label || placeholder}
               </p>
             </div>
-            <Listbox.Button className="inline-flex items-center rounded-l-none rounded-r-md bg-primary-500 p-2 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-600 focus:ring-offset-2 focus:ring-offset-secondary-50">
+            <Listbox.Button className="inline-flex items-center rounded-l-none rounded-r-md bg-primary-500 p-2 hover:bg-primary-700 focus:ring-2 focus:ring-primary-600 focus:ring-offset-2 focus:ring-offset-secondary-50 focus:outline-hidden">
               <ChevronDownIcon
                 className="size-5 text-contrast-primary"
                 aria-hidden="true"
@@ -53,7 +53,7 @@ const Select: React.FC<SelectProps> = ({
           {open && (
             <Listbox.Options
               className={cn(
-                'absolute right-0 z-10 mt-1 min-w-56 origin-top-right divide-y divide-secondary-200 overflow-hidden rounded-md bg-background-50 shadow-lg ring-1 ring-accent-950/5 focus:outline-none',
+                'absolute right-0 z-10 mt-1 min-w-56 origin-top-right divide-y divide-secondary-200 overflow-hidden rounded-md bg-background-50 shadow-lg ring-1 ring-accent-950/5 focus:outline-hidden',
                 fullWidthDropDown && 'w-full max-w-full',
               )}
             >
@@ -62,7 +62,7 @@ const Select: React.FC<SelectProps> = ({
                   key={option.id}
                   className={({ active }) =>
                     cn(
-                      'cursor-default select-none p-4 text-sm text-text-950',
+                      'cursor-default p-4 text-sm text-text-950 select-none',
                       active && 'bg-primary-200',
                     )
                   }

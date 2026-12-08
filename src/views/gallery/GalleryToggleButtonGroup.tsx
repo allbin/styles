@@ -29,7 +29,7 @@ const GalleryToggleButtonGroup: React.FC = () => {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
-        <div className="text-sm font-semibold leading-6">Icons only</div>
+        <div className="text-sm leading-6 font-semibold">Icons only</div>
         <ToggleButtonGroup
           id="group-icons"
           options={options.map(({ icon, value }) => ({ icon, value }))}
@@ -40,7 +40,7 @@ const GalleryToggleButtonGroup: React.FC = () => {
         />
       </div>
       <div className="flex flex-col gap-2">
-        <div className="text-sm font-semibold leading-6">Labels only</div>
+        <div className="text-sm leading-6 font-semibold">Labels only</div>
         <ToggleButtonGroup
           id="group-labels"
           options={options.map(({ label, value }) => ({ label, value }))}
@@ -51,7 +51,7 @@ const GalleryToggleButtonGroup: React.FC = () => {
         />
       </div>
       <div className="flex flex-col gap-2">
-        <div className="text-sm font-semibold leading-6">
+        <div className="text-sm leading-6 font-semibold">
           Icons and labels w tooltip
         </div>
         <ToggleButtonGroup
@@ -64,7 +64,7 @@ const GalleryToggleButtonGroup: React.FC = () => {
         />
       </div>
       <div className="flex flex-col gap-2">
-        <div className="text-sm font-semibold leading-6">
+        <div className="text-sm leading-6 font-semibold">
           Disabled w tooltip
         </div>
         <ToggleButtonGroup

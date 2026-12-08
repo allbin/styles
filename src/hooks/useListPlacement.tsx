@@ -8,10 +8,10 @@ const MIN_LIST_HEIGHT = 120;
 interface ListPlacementOptions {
   isOpen: boolean;
   // The element the list is anchored to, normally the field itself.
-  anchorRef: RefObject<HTMLElement>;
-  listRef: RefObject<HTMLElement>;
+  anchorRef: RefObject<HTMLElement | null>;
+  listRef: RefObject<HTMLElement | null>;
   // The element the list is kept inside of, defaults to the viewport.
-  containerRef?: RefObject<HTMLElement>;
+  containerRef?: RefObject<HTMLElement | null>;
   // Upper bound for the list height in px, unbounded when omitted.
   maxHeight?: number;
 }

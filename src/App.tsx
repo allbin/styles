@@ -5,8 +5,6 @@ import { cn } from './helpers/classnames';
 import { router } from './router';
 import Toast from './components/core/Toast';
 import { IntlProvider } from 'react-intl';
-// needed to make toast work
-import 'react-toastify/dist/ReactToastify.min.css';
 import { locales, SupportedLocale } from './locales/locale-config';
 
 const App: React.FC = () => {

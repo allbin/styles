@@ -14,7 +14,7 @@ function Root() {
         <TopBar />
       </div>
       <div className="flex">
-        <div className="w-[300px] shrink-0">
+        <div className="w-75 shrink-0">
           <LeftPanel />
         </div>
         <div className="grow px-4">
