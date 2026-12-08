@@ -1,0 +1,5 @@
+# Fonts are binary; line-ending conversion corrupts them.
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
