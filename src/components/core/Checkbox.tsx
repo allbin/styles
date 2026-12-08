@@ -13,9 +13,9 @@ const checkBoxVariants = cva([
   'appearance-none',
   'items-center',
   'justify-center',
-  'rounded',
-  'shadow-sm',
-  'outline-none',
+  'rounded-sm',
+  'shadow-xs',
+  'outline-hidden',
   'transition',
   'duration-100',
   'enabled:cursor-pointer',
@@ -27,11 +27,11 @@ const checkBoxVariants = cva([
   'enabled:data-[state=checked]:border-transparent',
   'enabled:data-[state=checked]:bg-primary-500',
   'enabled:hover:data-[state=checked]:opacity-80',
-  'data-[disabled]:border-background-400',
-  'data-[disabled]:text-text-950',
-  'data-[disabled]:bg-background-400',
-  'data-[disabled]:data-[state=checked]:!bg-background-500',
-  'data-[disabled]:data-[state=checked]:border-background-500',
+  'data-disabled:border-background-400',
+  'data-disabled:text-text-950',
+  'data-disabled:bg-background-400',
+  'data-disabled:data-[state=checked]:bg-background-500!',
+  'data-disabled:data-[state=checked]:border-background-500',
   'focus-visible:ring-primary-500',
   'focus-visible:ring-2',
   'focus-visible:ring-offset-2',
@@ -100,14 +100,15 @@ const CheckBox = React.forwardRef<HTMLDivElement, CheckboxProps>(
   ) => {
     const handleKeyDown = React.useCallback(
       (event: React.KeyboardEvent<HTMLButtonElement>) => {
+        // Radix toggles on Space only; Enter is accepted too. Clicking lets
+        // Radix toggle its own state, so controlled and uncontrolled boxes both
+        // report the new value through onCheckedChange, just as a mouse click.
         if ((event.code === 'Space' || event.code === 'Enter') && !disabled) {
           event.preventDefault();
-          props.onClick?.();
-          props.onChange?.(event);
-          props.onCheckedChange?.(checked || 'indeterminate');
+          event.currentTarget.click();
         }
       },
-      [disabled, props, checked],
+      [disabled],
     );
 
     return (

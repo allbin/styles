@@ -1,17 +1,24 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import babel from '@rolldown/plugin-babel';
 import { TanStackRouterVite } from '@tanstack/router-vite-plugin';
 import path from 'path';
 
-/** @type {import('vite').UserConfig} */
 // https://vitejs.dev/config/
 export default defineConfig({
   base: '',
   plugins: [
-    react({
-      babel: {
-        babelrc: true,
-      },
+    react(),
+    babel({
+      plugins: [
+        [
+          'formatjs',
+          {
+            idInterpolationPattern: '[sha512:contenthash:base64:6]',
+            ast: true,
+          },
+        ],
+      ],
     }),
     TanStackRouterVite(),
   ],
@@ -21,7 +28,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
 });

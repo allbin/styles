@@ -13,15 +13,13 @@ const NavElement: React.FC<PropsWithChildren<NavElementProps>> = ({
   return (
     <Link
       to={to}
-      className={cn(
-        'font-work group relative flex h-10 items-center pl-4 font-medium',
-      )}
+      className={cn('group relative flex h-10 items-center pl-4 font-medium')}
     >
       {({ isActive }) => (
         <>
           <div
             className={cn(
-              'absolute -inset-x-2 h-full rounded bg-transparent transition-all duration-300 group-hover:inset-x-1 group-hover:bg-secondary-200',
+              'absolute -inset-x-2 h-full rounded-sm bg-transparent transition-all duration-300 group-hover:inset-x-1 group-hover:bg-secondary-200',
               isActive && 'inset-x-1 bg-primary-500 group-hover:bg-primary-700',
             )}
           />

@@ -44,7 +44,7 @@ export interface AutocompleteProps extends Omit<
   startAdornment?: React.ReactNode;
   endAdornment?: React.ReactNode;
   // The element the options list is kept inside of, defaults to the viewport.
-  containerRef?: React.RefObject<HTMLElement>;
+  containerRef?: React.RefObject<HTMLElement | null>;
   onValueChange: (value: string) => void;
   onSearchChange?: (search: string) => void;
 }
@@ -359,7 +359,7 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
             role="listbox"
             aria-label={label || placeholder}
             className={cn(
-              'absolute z-50 flex w-full flex-col overflow-y-auto overflow-x-hidden overscroll-contain rounded-md border border-background-300 bg-background-100 p-2 shadow-lg',
+              'absolute z-50 flex w-full flex-col overflow-x-hidden overflow-y-auto overscroll-contain rounded-md border border-background-300 bg-background-100 p-2 shadow-lg',
               placeAbove ? 'bottom-full' : 'top-full',
             )}
             style={{
@@ -368,7 +368,7 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
             }}
           >
             {matchingOptions.length === 0 && (
-              <span className="text-sm italic text-text-600">
+              <span className="text-sm text-text-600 italic">
                 <FormattedMessage
                   id="autocomplete.no_results"
                   defaultMessage="Inga resultat hittade"
@@ -395,7 +395,7 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
                   className={cn(
                     'flex cursor-pointer items-center justify-between gap-2 rounded-md px-2 py-1.5 text-text-900 hover:bg-primary-300',
                     isSelected && 'bg-primary-500 text-contrast-primary',
-                    isFocused && 'ring-2 ring-inset ring-primary-600',
+                    isFocused && 'ring-2 ring-primary-600 ring-inset',
                     op.disabled &&
                       'cursor-default text-text-700 hover:bg-transparent',
                   )}

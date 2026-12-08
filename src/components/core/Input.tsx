@@ -19,21 +19,20 @@ const inputVariants = cva(
     'disabled:border-background-200',
     'bg-background-50',
     'transition-colors',
-    'focus:outline-none',
-    'focus-visible:outline-none',
+    'focus:outline-hidden',
+    'focus-visible:outline-hidden',
     'focus-visible:ring-2',
     'focus-visible:ring-inset',
     'focus-visible:ring-primary-600',
     'focus-visible:shadow-[0_0_0_3px_inset_white]',
     'focus:text-text-950',
-    'placeholder:text-opacity-50',
   ],
   {
     variants: {
       variant: {
         outline: [
           'border-background-400',
-          'placeholder:text-text-700',
+          'placeholder:text-text-700/50',
           'hover:bg-background-200',
         ],
         error: [
@@ -142,8 +141,7 @@ type InputTypesProps =
     };
 
 type InputIdLabelProps =
-  | { id?: string; label?: never }
-  | { id: string; label: string };
+  { id?: string; label?: never } | { id: string; label: string };
 
 type InputProps = BaseInputProps & InputTypesProps & InputIdLabelProps;
 
@@ -197,7 +195,7 @@ const Input = React.forwardRef<
         {label && (
           <label
             htmlFor={id}
-            className="absolute bottom-full left-0 block text-base font-medium leading-6 text-text-900"
+            className="absolute bottom-full left-0 block text-base leading-6 font-medium text-text-900"
           >
             {label}
             {props.required && (
@@ -300,7 +298,7 @@ const Input = React.forwardRef<
           <p
             id={helperTextId}
             className={cn(
-              'ml-[7px] mt-[2px] block text-base leading-4 text-text-700',
+              'mt-[2px] ml-[7px] block text-base leading-4 text-text-700',
               !helperTextReserveSpace && 'absolute top-full',
             )}
           >

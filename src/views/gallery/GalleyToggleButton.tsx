@@ -7,7 +7,7 @@ const GalleryToggleButton: React.FC = () => {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
-        <div className="text-sm font-semibold leading-6">Button with icon</div>
+        <div className="text-sm leading-6 font-semibold">Button with icon</div>
         <ToggleButton
           id="button-icon"
           value={toggled}
@@ -19,7 +19,7 @@ const GalleryToggleButton: React.FC = () => {
         </ToggleButton>
       </div>
       <div className="flex flex-col gap-2">
-        <div className="text-sm font-semibold leading-6">Button with label</div>
+        <div className="text-sm leading-6 font-semibold">Button with label</div>
         <ToggleButton
           id="button-icon"
           value={toggled}
@@ -31,7 +31,7 @@ const GalleryToggleButton: React.FC = () => {
         </ToggleButton>
       </div>
       <div className="flex flex-col gap-2">
-        <div className="text-sm font-semibold leading-6">
+        <div className="text-sm leading-6 font-semibold">
           Button with icon and label
         </div>
         <ToggleButton
@@ -47,7 +47,7 @@ const GalleryToggleButton: React.FC = () => {
         </ToggleButton>
       </div>
       <div className="flex flex-col gap-2">
-        <div className="text-sm font-semibold leading-6">
+        <div className="text-sm leading-6 font-semibold">
           Disabled button with tooltip
         </div>
         <ToggleButton

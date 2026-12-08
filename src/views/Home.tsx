@@ -40,7 +40,7 @@ const tableData = [
 
 const Home: React.FC = () => {
   return (
-    <div className="flex h-full max-w-screen-lg flex-col gap-2">
+    <div className="flex h-full max-w-(--breakpoint-lg) flex-col gap-2">
       <span className="text-sm font-bold">Level 100</span>
       <div className="size-full rounded-md bg-background-50 p-10">
         <span className="text-sm font-bold">Level - 50</span>
@@ -84,7 +84,7 @@ const Home: React.FC = () => {
                 label="Email"
               />
             </div>
-            <div className="mt-10 rounded bg-background-200 p-4">
+            <div className="mt-10 rounded-sm bg-background-200 p-4">
               <CheckBox
                 id="consent-start"
                 label="The information I provided is correct"
@@ -102,7 +102,7 @@ const Home: React.FC = () => {
               id="consent"
               label="I consent to the terms and conditions and privacy policy"
             />
-            <div className="flex flex-col gap-2 rounded bg-background-200 p-4">
+            <div className="flex flex-col gap-2 rounded-sm bg-background-200 p-4">
               <span className="text-sm font-bold">Level - 200</span>
               <span className="text-text-600">
                 By clicking "Next", you agree to the terms and conditions and

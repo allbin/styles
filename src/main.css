@@ -1,6 +1,148 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/forms' {
+  strategy: 'class';
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --animate-materialize: materialize 0.25s linear;
+  --animate-dissolve: dissolve 0.25s linear forwards;
+
+  --font-sans:
+    AlbertSans, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-mono:
+    FiraCode, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
+  --font-serif:
+    Bitter, ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+
+  @keyframes materialize {
+    0% {
+      transform: translateX(1vw);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  @keyframes dissolve {
+    0% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(1vw);
+      opacity: 0;
+    }
+  }
+}
+
+/*
+  Inline, so each utility resolves the channel variables on the element it
+  styles. The theme classes (.dark, .viu) override those variables on an
+  element below :root, which variables resolved at :root would not see.
+*/
+@theme inline {
+  --color-text-50: rgb(var(--text-50));
+  --color-text-100: rgb(var(--text-100));
+  --color-text-200: rgb(var(--text-200));
+  --color-text-300: rgb(var(--text-300));
+  --color-text-400: rgb(var(--text-400));
+  --color-text-500: rgb(var(--text-500));
+  --color-text-600: rgb(var(--text-600));
+  --color-text-700: rgb(var(--text-700));
+  --color-text-800: rgb(var(--text-800));
+  --color-text-900: rgb(var(--text-900));
+  --color-text-950: rgb(var(--text-950));
+
+  --color-background-50: rgb(var(--background-50));
+  --color-background-100: rgb(var(--background-100));
+  --color-background-200: rgb(var(--background-200));
+  --color-background-300: rgb(var(--background-300));
+  --color-background-400: rgb(var(--background-400));
+  --color-background-500: rgb(var(--background-500));
+  --color-background-600: rgb(var(--background-600));
+  --color-background-700: rgb(var(--background-700));
+  --color-background-800: rgb(var(--background-800));
+  --color-background-900: rgb(var(--background-900));
+  --color-background-950: rgb(var(--background-950));
+
+  --color-primary-50: rgb(var(--primary-50));
+  --color-primary-100: rgb(var(--primary-100));
+  --color-primary-200: rgb(var(--primary-200));
+  --color-primary-300: rgb(var(--primary-300));
+  --color-primary-400: rgb(var(--primary-400));
+  --color-primary-500: rgb(var(--primary-500));
+  --color-primary-600: rgb(var(--primary-600));
+  --color-primary-700: rgb(var(--primary-700));
+  --color-primary-800: rgb(var(--primary-800));
+  --color-primary-900: rgb(var(--primary-900));
+  --color-primary-950: rgb(var(--primary-950));
+
+  --color-secondary-50: rgb(var(--secondary-50));
+  --color-secondary-100: rgb(var(--secondary-100));
+  --color-secondary-200: rgb(var(--secondary-200));
+  --color-secondary-300: rgb(var(--secondary-300));
+  --color-secondary-400: rgb(var(--secondary-400));
+  --color-secondary-500: rgb(var(--secondary-500));
+  --color-secondary-600: rgb(var(--secondary-600));
+  --color-secondary-700: rgb(var(--secondary-700));
+  --color-secondary-800: rgb(var(--secondary-800));
+  --color-secondary-900: rgb(var(--secondary-900));
+  --color-secondary-950: rgb(var(--secondary-950));
+
+  --color-accent-50: rgb(var(--accent-50));
+  --color-accent-100: rgb(var(--accent-100));
+  --color-accent-200: rgb(var(--accent-200));
+  --color-accent-300: rgb(var(--accent-300));
+  --color-accent-400: rgb(var(--accent-400));
+  --color-accent-500: rgb(var(--accent-500));
+  --color-accent-600: rgb(var(--accent-600));
+  --color-accent-700: rgb(var(--accent-700));
+  --color-accent-800: rgb(var(--accent-800));
+  --color-accent-900: rgb(var(--accent-900));
+  --color-accent-950: rgb(var(--accent-950));
+
+  --color-contrast-primary: rgb(var(--contrast-primary));
+  --color-contrast-secondary: rgb(var(--contrast-secondary));
+  --color-contrast-accent: rgb(var(--contrast-accent));
+  --color-contrast-red: rgb(var(--contrast-red));
+  --color-contrast-green: rgb(var(--contrast-green));
+  --color-contrast-yellow: rgb(var(--contrast-yellow));
+  --color-contrast-blue: rgb(var(--contrast-blue));
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* Tailwind v4 dropped these two preflight defaults; keep the v3 behaviour. */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 @font-face {
   font-family: 'AlbertSans';
@@ -13,9 +155,6 @@
 @font-face {
   font-family: 'Bitter';
   src: url('./assets/Bitter-Variable.ttf');
-}
-
-@layer utilities {
 }
 
 /** Colors from https://www.realtimecolors.com/ */

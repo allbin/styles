@@ -38,7 +38,7 @@ const ToggleButtonGroup: React.FC<ToggleButtonGroupProps> = ({
             disabled &&
               'cursor-default bg-background-300 opacity-50 ring-background-500 hover:bg-background-300',
             value === option.value &&
-              'bg-primary-500 !text-contrast-primary hover:bg-primary-400 disabled:hover:bg-primary-500',
+              'bg-primary-500 text-contrast-primary! hover:bg-primary-400 disabled:hover:bg-primary-500',
             className,
           )}
           onClick={() => (disabled ? undefined : onChange(option.value))}

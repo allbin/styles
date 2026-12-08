@@ -84,7 +84,7 @@ const PositionPad: React.FC<PositionPadProps> = ({
                 onClick={() => onSelect(position)}
                 disabled={positionDisabled}
                 className={cn(
-                  'm-1 grow cursor-pointer rounded border border-primary-600 p-2 text-primary-600 hover:bg-primary-200',
+                  'm-1 grow cursor-pointer rounded-sm border border-primary-600 p-2 text-primary-600 hover:bg-primary-200',
                   selected === position &&
                     'bg-primary-600 text-primary-50 hover:bg-primary-700',
                   positionDisabled &&

@@ -55,7 +55,8 @@ const GalleryToast = () => {
               closeButton: false,
               closeOnClick: true,
               autoClose: 10000,
-              bodyClassName: 'cursor-pointer',
+              // A className here would replace the container's toastClassName.
+              style: { cursor: 'pointer' },
             },
           )
         }
