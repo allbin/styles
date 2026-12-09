@@ -161,6 +161,9 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
       selectedOption?.label ?? (freeSolo ? (value ?? '') : '');
     const displayValue = isOpen ? search : committedDisplay;
 
+    // The last search string reported through onSearchChange.
+    const lastReportedSearch = useRef('');
+
     // Indexes the labels once per options list, not on every keystroke.
     const searchOptions = useMemo(
       () => createSearch(options, (option) => [option.label]),
@@ -217,6 +220,12 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
       // Starting from the committed text lists every option, see
       // matchingOptions.
       setSearch(committedDisplay);
+      // A server search still holds the query of an abandoned search; ask for
+      // the unfiltered list again so it matches what the field shows.
+      if (lastReportedSearch.current !== '') {
+        lastReportedSearch.current = '';
+        onSearchChange?.('');
+      }
       setIsOpen(true);
       setFocusedIndex(
         selectedOption && !selectedOption.disabled
@@ -228,6 +237,7 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
     }, [
       disabled,
       committedDisplay,
+      onSearchChange,
       selectedOption,
       options,
       maxVisibleOptions,
@@ -253,6 +263,7 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
       setSearch('');
       setFocusedIndex(-1);
       setIsOpen(true);
+      lastReportedSearch.current = '';
       onSearchChange?.('');
       onValueChange('');
     }, [onSearchChange, onValueChange]);
@@ -431,6 +442,7 @@ const Autocomplete = React.forwardRef<HTMLInputElement, AutocompleteProps>(
           onChange={(event) => {
             setSearch(event.target.value);
             setFocusedIndex(-1);
+            lastReportedSearch.current = event.target.value;
             onSearchChange?.(event.target.value);
             if (!isOpen) {
               setIsOpen(true);

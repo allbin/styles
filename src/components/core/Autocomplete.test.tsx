@@ -11,10 +11,9 @@ const options: AutocompleteOption[] = [
   { value: 'cherry', label: 'Cherry', disabled: true },
 ];
 
-// The tests render in Swedish; until a message has a translation it falls back
-// to its English defaultMessage.
-const NO_RESULTS = /No results found|Inga resultat hittade/;
-const CLEAR = /Clear selection|Rensa val/;
+// The tests render in Swedish (see src/test/render.tsx).
+const NO_RESULTS = 'Inga resultat hittades';
+const CLEAR = 'Rensa val';
 
 const optionNames = () =>
   within(screen.getByRole('listbox'))
@@ -156,6 +155,11 @@ describe('Autocomplete', () => {
     await user.keyboard('{Escape}');
 
     expect(input).toHaveValue('Banana');
+
+    // Reopening asks the server for the unfiltered list again instead of
+    // showing the results of the abandoned "ap" search under "Banana".
+    await user.keyboard('{ArrowDown}');
+    expect(optionNames()).toEqual(['Apple', 'Apricot', 'Banana', 'Cherry']);
   });
 
   it('uses optionsContainerHeight as the height of the list', async () => {
