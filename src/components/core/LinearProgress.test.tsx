@@ -1,11 +1,11 @@
-import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { act, render, screen } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { locales } from '@/locales/locale-config';
+import { useAnimations } from '@/stores/animations';
 import LinearProgress from './LinearProgress';
 
-// English, so the default names hold whether or not a Swedish translation
-// exists yet.
+// Rendered in English, so the names below are the English messages.
 const renderInEnglish = (ui: React.ReactElement) =>
   render(
     <IntlProvider locale="en" messages={locales.en} onError={() => {}}>
@@ -38,5 +38,46 @@ describe('LinearProgress', () => {
     const bar = screen.getByRole('progressbar', { name: 'Loading' });
     expect(bar).not.toHaveAttribute('aria-valuenow');
     expect(bar).not.toHaveAttribute('aria-valuemax');
+  });
+
+  describe('indeterminate slide', () => {
+    const originalAnimate = HTMLElement.prototype.animate;
+    const originalMatchMedia = window.matchMedia;
+    const animate = vi.fn(() => ({ cancel: vi.fn() }) as unknown as Animation);
+
+    const preferReducedMotion = (reduce: boolean) => {
+      window.matchMedia = ((query: string) => ({
+        matches: reduce && query.includes('prefers-reduced-motion: reduce'),
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+      })) as unknown as typeof window.matchMedia;
+    };
+
+    afterEach(() => {
+      HTMLElement.prototype.animate = originalAnimate;
+      window.matchMedia = originalMatchMedia;
+      animate.mockClear();
+      act(() => useAnimations.getState().setMode('system'));
+    });
+
+    it('does not slide when animations are turned off', () => {
+      HTMLElement.prototype.animate = animate;
+      preferReducedMotion(false);
+      act(() => useAnimations.getState().setMode('disabled'));
+
+      renderInEnglish(<LinearProgress />);
+
+      expect(animate).not.toHaveBeenCalled();
+    });
+
+    it('slides when animations are turned on, even if the OS prefers reduced motion', () => {
+      HTMLElement.prototype.animate = animate;
+      preferReducedMotion(true);
+      act(() => useAnimations.getState().setMode('enabled'));
+
+      renderInEnglish(<LinearProgress />);
+
+      expect(animate).toHaveBeenCalledTimes(1);
+    });
   });
 });

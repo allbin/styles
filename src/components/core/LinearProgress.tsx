@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { useIntl } from 'react-intl';
 import { cn } from '@/helpers/classnames';
+import { useAnimations } from '@/stores/animations';
 
 export interface LinearProgressProps extends Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -9,8 +10,6 @@ export interface LinearProgressProps extends Omit<
   /** 0-100. Leave undefined for an indeterminate bar. */
   value?: number;
 }
-
-const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
 
 /**
  * A thin progress bar. Named "Loading" for screen readers unless an
@@ -23,6 +22,9 @@ const LinearProgress: React.FC<LinearProgressProps> = ({
 }) => {
   const { formatMessage } = useIntl();
   const barRef = React.useRef<HTMLDivElement>(null);
+  // The slide runs through the Web Animations API, which the .no-animations
+  // CSS can't reach, so it follows the animation setting directly.
+  const animate = useAnimations((state) => state.enabled);
   const indeterminate = value === undefined;
   const clamped = indeterminate ? undefined : Math.min(100, Math.max(0, value));
 
@@ -32,9 +34,9 @@ const LinearProgress: React.FC<LinearProgressProps> = ({
     const bar = barRef.current;
     if (
       !indeterminate ||
+      !animate ||
       !bar ||
-      typeof bar.animate !== 'function' ||
-      window.matchMedia?.(reducedMotionQuery).matches
+      typeof bar.animate !== 'function'
     ) {
       return;
     }
@@ -43,7 +45,7 @@ const LinearProgress: React.FC<LinearProgressProps> = ({
       { duration: 1500, easing: 'ease-in-out', iterations: Infinity },
     );
     return () => animation.cancel();
-  }, [indeterminate]);
+  }, [indeterminate, animate]);
 
   const named = props['aria-label'] || props['aria-labelledby'];
 
@@ -72,8 +74,11 @@ const LinearProgress: React.FC<LinearProgressProps> = ({
         className={cn(
           'h-full rounded-full bg-primary-500',
           indeterminate
-            ? 'w-1/3 motion-reduce:w-full motion-reduce:animate-pulse'
-            : 'transition-[width] duration-300 motion-reduce:transition-none',
+            ? // Without the slide, a full bar still reads as "in progress".
+              animate
+              ? 'w-1/3'
+              : 'w-full'
+            : 'transition-[width] duration-300',
         )}
         style={indeterminate ? undefined : { width: `${clamped}%` }}
       />
