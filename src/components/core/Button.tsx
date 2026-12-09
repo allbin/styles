@@ -1,247 +1,18 @@
 import * as React from 'react';
-import { Slot } from '@radix-ui/react-slot';
-import { cva, type VariantProps } from 'class-variance-authority';
+import { Slot, Slottable } from '@radix-ui/react-slot';
 import { cn } from '@/helpers/classnames';
+import {
+  buttonVariants,
+  type ButtonVariantProps,
+} from '@/components/core/ButtonVariants';
 import { Spinner } from '@/components/core/Spinner';
 import { Tooltip } from 'react-tooltip';
 import { Link, type LinkProps } from '@tanstack/react-router';
 
-const buttonVariants = cva(
-  [
-    'flex',
-    'font-medium',
-    'items-center',
-    'justify-center',
-    'gap-2',
-    'border',
-    'w-max',
-    'text-text-950',
-    'border-background-400',
-    'transition-colors',
-    'rounded-md',
-    'disabled:active:opacity-100',
-    'disabled:pointer-events-none',
-    'active:opacity-80',
-    'hover:bg-background-300',
-    'focus:outline-hidden',
-    'focus-visible:outline-hidden',
-    'focus-visible:ring-2',
-    'focus-visible:ring-inset',
-    'focus-visible:ring-primary-600',
-    'focus-visible:shadow-[0_0_0_3px_inset_white]',
-    'h-min',
-  ],
-  {
-    variants: {
-      variant: {
-        filled: ['text-contrast-primary', 'border-primary-500'],
-        outline: ['disabled:border-background-200', 'disabled:text-text-700'],
-        ghost: [
-          'border-transparent',
-          'bg-transparent',
-          'hover:bg-background-300',
-        ],
-      },
-      size: {
-        sm: ['px-3', 'py-0', 'text-base'],
-        md: ['px-4', 'py-1', 'text-base'],
-        lg: ['px-5', 'py-2', 'text-lg'],
-        xl: ['px-6', 'py-3', 'text-xl'],
-      },
-      color: {
-        base: [],
-        red: ['border-red-800', 'hover:bg-red-200'],
-        green: ['border-green-600', 'hover:bg-green-200'],
-        blue: ['border-blue-600', 'hover:bg-blue-200'],
-        yellow: ['border-yellow-500', 'hover:bg-yellow-200'],
-      },
-      icon: {
-        true: ['aspect-square'],
-        false: [],
-      },
-      round: {
-        true: ['rounded-full'],
-        false: [],
-      },
-      hasStartEndIcon: {
-        true: [],
-        false: [],
-      },
-      hasColor: {
-        true: [],
-        false: [],
-      },
-    },
-    compoundVariants: [
-      {
-        color: 'base',
-        variant: 'filled',
-        class: [
-          'bg-primary-500',
-          'text-contrast-primary',
-          'hover:bg-primary-400',
-          'hover:border-primary-400',
-          'disabled:bg-background-500',
-          'disabled:text-text-700',
-          'disabled:border-none',
-        ],
-      },
-      {
-        color: 'red',
-        variant: 'outline',
-        class: ['border-red-800', 'text-red-800', 'focus-visible:bg-red-200'],
-      },
-      {
-        color: 'red',
-        variant: 'filled',
-        class: [
-          'bg-red-600',
-          'border-red-600',
-          'text-contrast-red',
-          'hover:bg-red-600',
-          'disabled:bg-red-800/60',
-          'disabled:text-red-900',
-        ],
-      },
-      {
-        color: 'red',
-        variant: 'ghost',
-        class: ['border-transparent', 'focus-visible:bg-red-200'],
-      },
-      {
-        color: 'green',
-        variant: 'outline',
-        class: [
-          'border-green-500',
-          'text-green-500',
-          'focus-visible:bg-green-200',
-        ],
-      },
-      {
-        color: 'green',
-        variant: 'filled',
-        class: [
-          'bg-green-600',
-          'border-green-600',
-          'text-contrast-green',
-          'hover:bg-green-400',
-          'disabled:bg-green-800/60',
-          'disabled:text-green-700',
-        ],
-      },
-      {
-        color: 'green',
-        variant: 'ghost',
-        class: ['border-transparent', 'focus-visible:bg-green-200'],
-      },
-      {
-        color: 'blue',
-        variant: 'outline',
-        class: [
-          'border-blue-500',
-          'text-blue-500',
-          'focus-visible:bg-blue-200',
-        ],
-      },
-      {
-        color: 'blue',
-        variant: 'filled',
-        class: [
-          'bg-blue-600',
-          'border-blue-600',
-          'text-contrast-blue',
-          'hover:bg-blue-400',
-          'disabled:bg-blue-800/60',
-          'disabled:text-blue-700',
-        ],
-      },
-      {
-        color: 'blue',
-        variant: 'ghost',
-        class: ['border-transparent', 'focus-visible:bg-blue-200'],
-      },
-      {
-        color: 'yellow',
-        variant: 'outline',
-        class: [
-          'border-yellow-500',
-          'text-yellow-500',
-          'focus-visible:bg-yellow-200',
-        ],
-      },
-      {
-        color: 'yellow',
-        variant: 'filled',
-        class: [
-          'bg-yellow-500',
-          'border-yellow-500',
-          'text-contrast-yellow',
-          'hover:bg-yellow-400',
-          'disabled:bg-yellow-800/60',
-          'disabled:text-yellow-700',
-        ],
-      },
-      {
-        color: 'yellow',
-        variant: 'ghost',
-        class: ['border-transparent', 'focus-visible:bg-yellow-200'],
-      },
-      {
-        size: 'sm',
-        hasStartEndIcon: true,
-        class: ['[&>svg]:size-4', '[&>svg]:shrink-0'],
-      },
-      {
-        size: 'md',
-        hasStartEndIcon: true,
-        class: ['[&>svg]:size-5', '[&>svg]:shrink-0'],
-      },
-      {
-        size: 'lg',
-        hasStartEndIcon: true,
-        class: ['[&>svg]:size-6', '[&>svg]:shrink-0'],
-      },
-      {
-        size: 'xl',
-        hasStartEndIcon: true,
-        class: ['[&>svg]:size-7', '[&>svg]:shrink-0'],
-      },
-      {
-        size: 'sm',
-        icon: true,
-        class: ['p-1', '[&>*:first-child]:size-4'],
-      },
-      {
-        size: 'md',
-        icon: true,
-        class: ['p-1.5', '[&>*:first-child]:size-5'],
-      },
-      {
-        size: 'lg',
-        icon: true,
-        class: ['p-2', '[&>*:first-child]:size-7'],
-      },
-      {
-        size: 'xl',
-        icon: true,
-        class: ['p-2.5', '[&>*:first-child]:size-8'],
-      },
-    ],
-    defaultVariants: {
-      variant: 'outline',
-      size: 'md',
-      color: 'base',
-      round: false,
-      icon: false,
-      hasStartEndIcon: false,
-    },
-  },
-);
-
 export interface ButtonProps
   extends
     Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'color'>,
-    VariantProps<typeof buttonVariants> {
+    ButtonVariantProps {
   asChild?: boolean;
   startIcon?: React.ReactNode;
   endIcon?: React.ReactNode;
@@ -253,6 +24,7 @@ export interface ButtonProps
   id?: string;
   href?: string;
   target?: string;
+  rel?: string;
   to?: LinkProps['to'];
   params?: LinkProps['params'];
   search?: LinkProps['search'];
@@ -282,13 +54,13 @@ const Button = React.forwardRef<
       params,
       search,
       target,
+      rel,
+      children,
       ...props
     },
     ref,
   ) => {
-    const Comp = asChild ? Slot : to ? Link : href ? 'a' : 'button';
-    const isAnchor = !!href && !asChild && !to;
-    const isLink = !!to && !asChild;
+    const isDisabled = loading || !!props.disabled;
 
     const buttonClassNames = cn(
       buttonVariants({
@@ -302,54 +74,145 @@ const Button = React.forwardRef<
         hasColor: !!color,
       }),
     );
-
-    const content = (
-      <>
-        {id ? <Tooltip id={id} delayShow={300} delayHide={1} /> : null}
-        {loading && <Spinner style={{ color: 'unset' }} className="size-5" />}
-        {!loading && startIcon}
-        {props.children}
-        {!loading && endIcon}
-      </>
+    // Links and anchors cannot use the `disabled:` variants.
+    const linkClassNames = cn(
+      buttonClassNames,
+      isDisabled && 'pointer-events-none cursor-default opacity-50',
     );
 
-    if (isLink) {
+    // Set before the caller's props, so the caller can override them.
+    const defaultProps = {
+      id,
+      'data-tooltip-id': id,
+      'data-tooltip-content': toolTip,
+    };
+    // Set after the caller's props on purpose: a caller passing
+    // `disabled={false}` must not re-enable a button that is still loading.
+    const stateProps = {
+      'aria-busy': loading ? true : props['aria-busy'],
+      'aria-disabled': isDisabled ? true : props['aria-disabled'],
+    };
+    const defaultRel =
+      rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined);
+
+    const tooltip = id ? (
+      <Tooltip id={id} delayShow={300} delayHide={1} />
+    ) : null;
+    const spinner = loading ? (
+      <Spinner style={{ color: 'unset' }} className="size-5" />
+    ) : null;
+
+    if (to && !asChild) {
+      const { onClick, ...linkProps } =
+        props as React.AnchorHTMLAttributes<HTMLAnchorElement> & {
+          disabled?: boolean;
+        };
       return (
-        // @ts-expect-error - Polymorphic component with dynamic types
         <Link
+          {...defaultProps}
+          {...linkProps}
+          ref={ref as React.Ref<HTMLAnchorElement>}
           to={to}
           params={params}
           search={search}
-          className={buttonClassNames}
-          id={id}
-          data-tooltip-id={id}
-          data-tooltip-content={toolTip}
-          aria-busy={loading ? 'true' : undefined}
-          aria-disabled={loading || props.disabled}
-          {...props}
+          target={target}
+          rel={defaultRel}
+          className={linkClassNames}
+          // Link drops href and won't navigate while disabled.
+          disabled={isDisabled}
+          onClick={
+            isDisabled
+              ? (e: React.MouseEvent<HTMLAnchorElement>) => e.preventDefault()
+              : onClick
+          }
+          {...stateProps}
         >
-          {content}
+          {tooltip}
+          {spinner}
+          {!loading && startIcon}
+          {children}
+          {!loading && endIcon}
         </Link>
       );
     }
 
+    if (href && !asChild) {
+      // `disabled` is not an anchor attribute: a disabled anchor drops its
+      // href, leaves the tab order and swallows clicks instead. The props are
+      // typed for a button, so they are retyped for the anchor.
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      const { disabled, onClick, ...anchorProps } =
+        props as React.AnchorHTMLAttributes<HTMLAnchorElement> & {
+          disabled?: boolean;
+        };
+      return (
+        <a
+          {...defaultProps}
+          {...anchorProps}
+          ref={ref as React.Ref<HTMLAnchorElement>}
+          className={linkClassNames}
+          href={isDisabled ? undefined : href}
+          target={target}
+          rel={defaultRel}
+          // Without an href an anchor loses its link role.
+          role={isDisabled ? 'link' : anchorProps.role}
+          tabIndex={isDisabled ? -1 : anchorProps.tabIndex}
+          onClick={(e) => {
+            if (isDisabled) {
+              e.preventDefault();
+              return;
+            }
+            onClick?.(e);
+          }}
+          {...stateProps}
+        >
+          {tooltip}
+          {spinner}
+          {!loading && startIcon}
+          {children}
+          {!loading && endIcon}
+        </a>
+      );
+    }
+
+    if (asChild) {
+      // Slottable marks the caller's element, so the props are merged onto it
+      // and the icons and spinner are rendered inside it.
+      return (
+        <Slot
+          {...defaultProps}
+          {...(href ? { href, target, rel: defaultRel } : {})}
+          {...props}
+          ref={ref}
+          className={buttonClassNames}
+          {...stateProps}
+          {...(isDisabled ? { disabled: true } : {})}
+        >
+          {tooltip}
+          {spinner}
+          {!loading && startIcon}
+          <Slottable>{children}</Slottable>
+          {!loading && endIcon}
+        </Slot>
+      );
+    }
+
     return (
-      // @ts-expect-error - Polymorphic component with dynamic types
-      <Comp
-        className={buttonClassNames}
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        ref={ref as any}
-        {...(isAnchor ? { href, target } : { type })}
-        id={id}
-        data-tooltip-id={id}
-        data-tooltip-content={toolTip}
-        aria-busy={loading ? 'true' : undefined}
-        aria-disabled={loading || props.disabled}
-        disabled={loading || props.disabled}
+      <button
+        {...defaultProps}
         {...props}
+        ref={ref as React.Ref<HTMLButtonElement>}
+        className={buttonClassNames}
+        type={type}
+        {...stateProps}
+        disabled={isDisabled}
       >
-        {content}
-      </Comp>
+        {tooltip}
+        {spinner}
+        {!loading && startIcon}
+        {children}
+        {!loading && endIcon}
+      </button>
     );
   },
 );

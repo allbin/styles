@@ -9,6 +9,8 @@ interface ToggleButtonProps {
   disabled?: boolean;
   tooltip?: string;
   className?: string;
+  /** Accessible name, needed when the button only shows an icon. */
+  'aria-label'?: string;
 }
 
 const ToggleButton: React.FC<PropsWithChildren<ToggleButtonProps>> = ({
@@ -19,11 +21,17 @@ const ToggleButton: React.FC<PropsWithChildren<ToggleButtonProps>> = ({
   tooltip,
   children,
   className,
+  'aria-label': ariaLabel,
 }) => {
   return (
     <>
       <Tooltip id={id} />
       <button
+        type="button"
+        aria-pressed={!!value}
+        aria-label={ariaLabel}
+        disabled={disabled}
+        aria-disabled={disabled || undefined}
         data-tooltip-id={id}
         data-tooltip-content={tooltip}
         data-tooltip-delay-show={300}
