@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import Button from '@/components/core/Button';
 import IconButton from '@/components/core/IconButton';
+import { buttonVariants } from '@/components/core/ButtonVariants';
+import { cn } from '@/helpers/classnames';
 import { IconHalfCookie, IconTrash } from '@allbin/icons';
 
 const Btn: React.FC = () => {
@@ -116,7 +118,7 @@ const Btn: React.FC = () => {
           </Button>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button color="green">Red standard button</Button>
+          <Button color="green">Green standard button</Button>
           <Button color="green" variant="filled">
             Green filled button
           </Button>
@@ -161,60 +163,154 @@ const Btn: React.FC = () => {
           </Button>
         </div>
       </div>
+      <h3>Button look on other elements (buttonVariants)</h3>
+      <div className="mb-8 flex flex-wrap items-center gap-2 rounded-md border border-primary-200 p-4">
+        {/* The label opens the file picker. The input stays focusable, so the
+            label shows the focus ring while the input has focus. */}
+        <input id="gallery-button-file" type="file" className="peer sr-only" />
+        <label
+          htmlFor="gallery-button-file"
+          className={cn(
+            buttonVariants({ variant: 'filled' }),
+            'cursor-pointer peer-focus-visible:shadow-[0_0_0_3px_inset_white] peer-focus-visible:ring-2 peer-focus-visible:ring-primary-600 peer-focus-visible:ring-inset',
+          )}
+        >
+          Choose a file (a label styled with buttonVariants)
+        </label>
+      </div>
       <h3>Standard icon buttons</h3>
       <div className="mb-8 flex flex-wrap gap-2 rounded-md border border-primary-200 p-4">
-        <IconButton icon={<IconHalfCookie />} />
-        <IconButton variant="filled" icon={<IconHalfCookie />} />
-        <IconButton variant="ghost" icon={<IconHalfCookie />} />
-        <IconButton variant="outline" icon={<IconHalfCookie />} />
-        <IconButton loading={true} icon={<IconHalfCookie />} />
-        <IconButton disabled icon={<IconHalfCookie />} />
+        <IconButton icon={<IconHalfCookie />} aria-label="Cookie" />
         <IconButton
+          variant="filled"
+          icon={<IconHalfCookie />}
+          aria-label="Cookie"
+        />
+        <IconButton
+          variant="ghost"
+          icon={<IconHalfCookie />}
+          aria-label="Cookie"
+        />
+        <IconButton
+          variant="outline"
+          icon={<IconHalfCookie />}
+          aria-label="Cookie"
+        />
+        <IconButton
+          loading={true}
+          icon={<IconHalfCookie />}
+          aria-label="Cookie"
+        />
+        <IconButton disabled icon={<IconHalfCookie />} aria-label="Cookie" />
+        <IconButton
+          id="icon-button-delete"
+          toolTip="Delete"
           icon={<IconTrash />}
+          aria-label="Delete"
           onClick={() => console.log('Delete')}
         />
         <IconButton
           variant="ghost"
           className="opacity-50 hover:text-red-400 hover:opacity-100"
           icon={<IconTrash />}
+          aria-label="Delete"
         />
       </div>
       <h3>Round icon buttons</h3>
       <div className="mb-8 flex flex-wrap gap-2 rounded-md border border-primary-200 p-4">
-        <IconButton round icon={<IconHalfCookie />} />
-        <IconButton round variant="filled" icon={<IconHalfCookie />} />
-        <IconButton round variant="ghost" icon={<IconHalfCookie />} />
-        <IconButton round variant="outline" icon={<IconHalfCookie />} />
-        <IconButton round loading={true} icon={<IconHalfCookie />} />
-        <IconButton round disabled icon={<IconHalfCookie />} />
+        <IconButton round icon={<IconHalfCookie />} aria-label="Cookie" />
+        <IconButton
+          round
+          variant="filled"
+          icon={<IconHalfCookie />}
+          aria-label="Cookie"
+        />
+        <IconButton
+          round
+          variant="ghost"
+          icon={<IconHalfCookie />}
+          aria-label="Cookie"
+        />
+        <IconButton
+          round
+          variant="outline"
+          icon={<IconHalfCookie />}
+          aria-label="Cookie"
+        />
+        <IconButton
+          round
+          loading={true}
+          icon={<IconHalfCookie />}
+          aria-label="Cookie"
+        />
+        <IconButton
+          round
+          disabled
+          icon={<IconHalfCookie />}
+          aria-label="Cookie"
+        />
         <IconButton
           round
           icon={<IconTrash />}
+          aria-label="Delete"
           onClick={() => console.log('Delete')}
         />
         <IconButton
           variant="ghost"
           className="opacity-50 hover:text-red-400 hover:opacity-100"
           icon={<IconTrash />}
+          aria-label="Delete"
         />
       </div>
       <h3>Icon button sizes</h3>
       <div className="mb-8 flex flex-wrap gap-2 rounded-md border border-primary-200 p-4">
-        <IconButton size="sm" icon={<IconHalfCookie />} />
-        <IconButton size="md" icon={<IconHalfCookie />} />
-        <IconButton size="lg" icon={<IconHalfCookie />} />
-        <IconButton size="xl" icon={<IconHalfCookie />} />
+        <IconButton size="sm" icon={<IconHalfCookie />} aria-label="Cookie" />
+        <IconButton size="md" icon={<IconHalfCookie />} aria-label="Cookie" />
+        <IconButton size="lg" icon={<IconHalfCookie />} aria-label="Cookie" />
+        <IconButton size="xl" icon={<IconHalfCookie />} aria-label="Cookie" />
       </div>
       <h3>Icon button colors</h3>
       <div className="mb-8 flex flex-wrap gap-2 rounded-md border border-primary-200 p-4">
-        <IconButton color="red" variant="filled" icon={<IconHalfCookie />} />
-        <IconButton color="red" icon={<IconHalfCookie />} />
-        <IconButton color="green" variant="filled" icon={<IconHalfCookie />} />
-        <IconButton color="green" icon={<IconHalfCookie />} />
-        <IconButton color="blue" variant="filled" icon={<IconHalfCookie />} />
-        <IconButton color="blue" icon={<IconHalfCookie />} />
-        <IconButton color="yellow" variant="filled" icon={<IconHalfCookie />} />
-        <IconButton color="yellow" icon={<IconHalfCookie />} />
+        <IconButton
+          color="red"
+          variant="filled"
+          icon={<IconHalfCookie />}
+          aria-label="Cookie"
+        />
+        <IconButton color="red" icon={<IconHalfCookie />} aria-label="Cookie" />
+        <IconButton
+          color="green"
+          variant="filled"
+          icon={<IconHalfCookie />}
+          aria-label="Cookie"
+        />
+        <IconButton
+          color="green"
+          icon={<IconHalfCookie />}
+          aria-label="Cookie"
+        />
+        <IconButton
+          color="blue"
+          variant="filled"
+          icon={<IconHalfCookie />}
+          aria-label="Cookie"
+        />
+        <IconButton
+          color="blue"
+          icon={<IconHalfCookie />}
+          aria-label="Cookie"
+        />
+        <IconButton
+          color="yellow"
+          variant="filled"
+          icon={<IconHalfCookie />}
+          aria-label="Cookie"
+        />
+        <IconButton
+          color="yellow"
+          icon={<IconHalfCookie />}
+          aria-label="Cookie"
+        />
       </div>
     </div>
   );

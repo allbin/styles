@@ -33,6 +33,29 @@ import {
   TbCircleX,
   TbFileTypePdf,
   TbFileExport,
+  TbLink,
+  TbMail,
+  TbTag,
+  TbDeviceFloppy,
+  TbMapPin,
+  TbMap,
+  TbStack2,
+  TbBackspace,
+  TbFlag,
+  TbCalendarMonth,
+  TbCalendarEvent,
+  TbGripVertical,
+  TbGripHorizontal,
+  TbFolderUp,
+  TbPaperclip,
+  TbPhoto,
+  TbCamera,
+  TbCircleFilled,
+  TbEye,
+  TbEyeOff,
+  TbListDetails,
+  TbSquarePlus,
+  TbMessage,
 } from 'react-icons/tb';
 import {
   LuArrowDown,
@@ -54,6 +77,7 @@ import {
   LuArrowDownLeft,
   LuArrowDownRight,
   LuArrowUpRight,
+  LuArrowUpDown,
   LuMoon,
   LuSun,
 } from 'react-icons/lu';
@@ -94,6 +118,12 @@ export const IconUnlock = TbLockOpen;
 
 export const IconExternalLink = TbExternalLink;
 
+export const IconLink = TbLink;
+
+export const IconMail = TbMail;
+
+export const IconMessage = TbMessage;
+
 export const IconPDF = TbFileTypePdf;
 
 export const IconExport = TbFileExport;
@@ -108,6 +138,10 @@ export const IconList = FiList;
 export const IconTaskList = TbListCheck;
 
 export const IconListSelect = LuListCheck;
+
+export const IconListDetails = TbListDetails;
+
+export const IconStack = TbStack2;
 
 // ARROWS AND CHEVRONS
 export const IconChevronRight = TbChevronRight;
@@ -138,6 +172,8 @@ export const IconArrowsOut = TbArrowsMaximize;
 
 export const IconArrowsIn = TbArrowsMinimize;
 
+export const IconArrowUpDown = LuArrowUpDown;
+
 export const IconCheckboxEmpty = MdCheckBoxOutlineBlank;
 
 export const IconCheckboxChecked = MdOutlineCheckBox;
@@ -163,6 +199,35 @@ export const IconCloudUpload = TbCloudUpload;
 
 export const IconFileUpload = TbFileUpload;
 
+export const IconFolderUpload = TbFolderUp;
+
+export const IconAttachment = TbPaperclip;
+
+// MEDIA
+export const IconImage = TbPhoto;
+
+export const IconCamera = TbCamera;
+
+// VISIBILITY
+export const IconEye = TbEye;
+
+export const IconEyeOff = TbEyeOff;
+
+// MAPS
+export const IconMap = TbMap;
+
+export const IconMapPin = TbMapPin;
+
+// CALENDAR
+export const IconCalendarMonth = TbCalendarMonth;
+
+export const IconCalendarEvent = TbCalendarEvent;
+
+// DRAG HANDLES
+export const IconDragVertical = TbGripVertical;
+
+export const IconDragHandle = TbGripHorizontal;
+
 // USER
 export const IconUser = LuUserRound;
 
@@ -185,3 +250,16 @@ export const IconUserPlus = LuUserPlus;
 export const IconAdministrators = TbShield;
 
 export const IconLogout = TbLogout2;
+
+// MISC
+export const IconSave = TbDeviceFloppy;
+
+export const IconTag = TbTag;
+
+export const IconFlag = TbFlag;
+
+export const IconSquarePlus = TbSquarePlus;
+
+export const IconBackspace = TbBackspace;
+
+export const IconCircleFilled = TbCircleFilled;

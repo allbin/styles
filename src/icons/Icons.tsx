@@ -24,7 +24,6 @@ import {
   LuUndo2,
   LuUsersRound,
   LuTicketPlus,
-  LuEye,
 } from 'react-icons/lu';
 
 export const IconEyeArrow = TbEyeShare;
@@ -66,8 +65,6 @@ export const IconSysadmin = TbShieldStar;
 export const IconInfo = TbInfoCircle;
 
 export const IconExportExcel = TbTableExport;
-
-export const IconEye = LuEye;
 
 export const IconDataImport = TbTableImport;
 

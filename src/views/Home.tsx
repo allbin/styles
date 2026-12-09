@@ -141,12 +141,14 @@ const Home: React.FC = () => {
                   size="sm"
                   color="blue"
                   icon={<IconEdit />}
+                  aria-label={`Edit ${user.name}`}
                 />
                 <IconButton
                   variant="filled"
                   size="sm"
                   color="red"
                   icon={<IconTrash />}
+                  aria-label={`Delete ${user.name}`}
                 />
               </div>
             </div>

@@ -1,4 +1,5 @@
 import { RefObject, useLayoutEffect, useState } from 'react';
+import { useListPlacementContainer } from '@/contexts/ListPlacementContainerContext';
 
 // Leaves some air between the list and the edge it is measured against.
 const EDGE_BUFFER = 20;
@@ -10,17 +11,58 @@ interface ListPlacementOptions {
   // The element the list is anchored to, normally the field itself.
   anchorRef: RefObject<HTMLElement | null>;
   listRef: RefObject<HTMLElement | null>;
-  // The element the list is kept inside of, defaults to the viewport.
+  // The element the list is kept inside of. Falls back to the nearest
+  // `ListPlacementContainerContext`, then to the viewport.
   containerRef?: RefObject<HTMLElement | null>;
   // Upper bound for the list height in px, unbounded when omitted.
   maxHeight?: number;
 }
 
-interface ListPlacement {
+export interface ListPlacement {
   placeAbove: boolean;
   // Height cap in px, null while the list fits without being shrunk.
   maxListHeight: number | null;
 }
+
+export interface ListPlacementInput {
+  // Distance from the anchor's bottom edge to the container's bottom edge.
+  spaceBelow: number;
+  // Distance from the container's top edge to the anchor's top edge.
+  spaceAbove: number;
+  // Full height the list wants, before any cap.
+  contentHeight: number;
+  // Upper bound for the list height in px, unbounded when omitted.
+  maxHeight?: number;
+}
+
+/**
+ * The placement decision on its own, so it can be reasoned about without a
+ * DOM: below when the list fits there, above when it only fits above, and
+ * capped to whichever side has more room when it fits nowhere.
+ */
+export const calculateListPlacement = ({
+  spaceBelow,
+  spaceAbove,
+  contentHeight,
+  maxHeight,
+}: ListPlacementInput): ListPlacement => {
+  const cap = maxHeight ?? Infinity;
+  const desiredHeight = Math.min(cap, contentHeight);
+  const requiredSpace = desiredHeight + EDGE_BUFFER;
+
+  if (spaceBelow >= requiredSpace || spaceAbove >= requiredSpace) {
+    return { placeAbove: spaceBelow < requiredSpace, maxListHeight: null };
+  }
+
+  const usableBelow = Math.max(MIN_LIST_HEIGHT, spaceBelow - EDGE_BUFFER);
+  const usableAbove = Math.max(MIN_LIST_HEIGHT, spaceAbove - EDGE_BUFFER);
+  const above = usableAbove > usableBelow;
+
+  return {
+    placeAbove: above,
+    maxListHeight: Math.min(cap, above ? usableAbove : usableBelow),
+  };
+};
 
 /**
  * Decides whether a popup list opens below or above its anchor, and how tall it
@@ -36,13 +78,13 @@ const useListPlacement = ({
 }: ListPlacementOptions): ListPlacement => {
   const [placeAbove, setPlaceAbove] = useState(false);
   const [maxListHeight, setMaxListHeight] = useState<number | null>(null);
+  const contextContainerRef = useListPlacementContainer();
+  const effectiveContainerRef = containerRef ?? contextContainerRef;
 
   useLayoutEffect(() => {
     if (!isOpen) {
       return;
     }
-
-    const cap = maxHeight ?? Infinity;
 
     const calculatePlacement = () => {
       const anchor = anchorRef.current;
@@ -51,32 +93,22 @@ const useListPlacement = ({
         return;
       }
 
-      const container = containerRef?.current;
+      const container = effectiveContainerRef?.current;
       const containerRect = container
         ? container.getBoundingClientRect()
         : new DOMRect(0, 0, window.innerWidth, window.innerHeight);
       const anchorRect = anchor.getBoundingClientRect();
 
-      const spaceBelow = containerRect.bottom - anchorRect.bottom;
-      const spaceAbove = anchorRect.top - containerRect.top;
-
       // scrollHeight reports the full content height even while the list is
       // capped, so the list can grow back once there is room for it again.
-      const desiredHeight = Math.min(cap, list.scrollHeight);
-      const requiredSpace = desiredHeight + EDGE_BUFFER;
-
-      if (spaceBelow >= requiredSpace || spaceAbove >= requiredSpace) {
-        setPlaceAbove(spaceBelow < requiredSpace);
-        setMaxListHeight(null);
-        return;
-      }
-
-      const usableBelow = Math.max(MIN_LIST_HEIGHT, spaceBelow - EDGE_BUFFER);
-      const usableAbove = Math.max(MIN_LIST_HEIGHT, spaceAbove - EDGE_BUFFER);
-      const above = usableAbove > usableBelow;
-
-      setPlaceAbove(above);
-      setMaxListHeight(Math.min(cap, above ? usableAbove : usableBelow));
+      const placement = calculateListPlacement({
+        spaceBelow: containerRect.bottom - anchorRect.bottom,
+        spaceAbove: anchorRect.top - containerRect.top,
+        contentHeight: list.scrollHeight,
+        maxHeight,
+      });
+      setPlaceAbove(placement.placeAbove);
+      setMaxListHeight(placement.maxListHeight);
     };
 
     calculatePlacement();
@@ -95,7 +127,7 @@ const useListPlacement = ({
       window.removeEventListener('resize', calculatePlacement);
       window.removeEventListener('scroll', calculatePlacement, true);
     };
-  }, [isOpen, anchorRef, listRef, containerRef, maxHeight]);
+  }, [isOpen, anchorRef, listRef, effectiveContainerRef, maxHeight]);
 
   return { placeAbove, maxListHeight };
 };

@@ -37,13 +37,21 @@ const GalleryPositionPad: React.FC = () => {
         }}
       />
       <PositionPad
-        label="A PositionPad with only ordinals selectable, interactable"
+        label="A PositionPad with only the corners (ordinals) selectable: compact 2x2 layout"
         selectable={['top-left', 'top-right', 'bottom-left', 'bottom-right']}
         selected={
           ordinals_selectable.includes(position as string)
             ? position
             : undefined
         }
+        onSelect={(position) => {
+          setPosition(position);
+        }}
+      />
+      <PositionPad
+        label="Corners and center selectable: keeps the 3x3 layout"
+        selectable={[...ordinals_selectable, 'center'] as Position[]}
+        selected={position}
         onSelect={(position) => {
           setPosition(position);
         }}

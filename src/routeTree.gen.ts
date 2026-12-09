@@ -10,16 +10,26 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AlertRouteImport } from './routes/alert'
+import { Route as AnimationsRouteImport } from './routes/animations'
 import { Route as AutocompleteRouteImport } from './routes/autocomplete'
+import { Route as BadgeRouteImport } from './routes/badge'
 import { Route as ButtonRouteImport } from './routes/button'
+import { Route as CarouselRouteImport } from './routes/carousel'
 import { Route as CheckboxRouteImport } from './routes/checkbox'
 import { Route as ColorsRouteImport } from './routes/colors'
 import { Route as DropdownRouteImport } from './routes/dropdown'
 import { Route as FontsRouteImport } from './routes/fonts'
 import { Route as IconsRouteImport } from './routes/icons'
+import { Route as ImageRouteImport } from './routes/image'
+import { Route as InfotooltipRouteImport } from './routes/infotooltip'
 import { Route as InputRouteImport } from './routes/input'
+import { Route as PopoverRouteImport } from './routes/popover'
 import { Route as PositionpadRouteImport } from './routes/positionpad'
+import { Route as ProgressRouteImport } from './routes/progress'
+import { Route as SearchinputRouteImport } from './routes/searchinput'
 import { Route as SliderRouteImport } from './routes/slider'
+import { Route as TableRouteImport } from './routes/table'
 import { Route as ToastRouteImport } from './routes/toast'
 import { Route as TogglebuttonRouteImport } from './routes/togglebutton'
 import { Route as TogglebuttongroupRouteImport } from './routes/togglebuttongroup'
@@ -29,14 +39,34 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AlertRoute = AlertRouteImport.update({
+  id: '/alert',
+  path: '/alert',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnimationsRoute = AnimationsRouteImport.update({
+  id: '/animations',
+  path: '/animations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AutocompleteRoute = AutocompleteRouteImport.update({
   id: '/autocomplete',
   path: '/autocomplete',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BadgeRoute = BadgeRouteImport.update({
+  id: '/badge',
+  path: '/badge',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ButtonRoute = ButtonRouteImport.update({
   id: '/button',
   path: '/button',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarouselRoute = CarouselRouteImport.update({
+  id: '/carousel',
+  path: '/carousel',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckboxRoute = CheckboxRouteImport.update({
@@ -64,9 +94,24 @@ const IconsRoute = IconsRouteImport.update({
   path: '/icons',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImageRoute = ImageRouteImport.update({
+  id: '/image',
+  path: '/image',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InfotooltipRoute = InfotooltipRouteImport.update({
+  id: '/infotooltip',
+  path: '/infotooltip',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InputRoute = InputRouteImport.update({
   id: '/input',
   path: '/input',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PopoverRoute = PopoverRouteImport.update({
+  id: '/popover',
+  path: '/popover',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PositionpadRoute = PositionpadRouteImport.update({
@@ -74,9 +119,24 @@ const PositionpadRoute = PositionpadRouteImport.update({
   path: '/positionpad',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProgressRoute = ProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchinputRoute = SearchinputRouteImport.update({
+  id: '/searchinput',
+  path: '/searchinput',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SliderRoute = SliderRouteImport.update({
   id: '/slider',
   path: '/slider',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TableRoute = TableRouteImport.update({
+  id: '/table',
+  path: '/table',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ToastRoute = ToastRouteImport.update({
@@ -97,32 +157,52 @@ const TogglebuttongroupRoute = TogglebuttongroupRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/alert': typeof AlertRoute
+  '/animations': typeof AnimationsRoute
   '/autocomplete': typeof AutocompleteRoute
+  '/badge': typeof BadgeRoute
   '/button': typeof ButtonRoute
+  '/carousel': typeof CarouselRoute
   '/checkbox': typeof CheckboxRoute
   '/colors': typeof ColorsRoute
   '/dropdown': typeof DropdownRoute
   '/fonts': typeof FontsRoute
   '/icons': typeof IconsRoute
+  '/image': typeof ImageRoute
+  '/infotooltip': typeof InfotooltipRoute
   '/input': typeof InputRoute
+  '/popover': typeof PopoverRoute
   '/positionpad': typeof PositionpadRoute
+  '/progress': typeof ProgressRoute
+  '/searchinput': typeof SearchinputRoute
   '/slider': typeof SliderRoute
+  '/table': typeof TableRoute
   '/toast': typeof ToastRoute
   '/togglebutton': typeof TogglebuttonRoute
   '/togglebuttongroup': typeof TogglebuttongroupRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/alert': typeof AlertRoute
+  '/animations': typeof AnimationsRoute
   '/autocomplete': typeof AutocompleteRoute
+  '/badge': typeof BadgeRoute
   '/button': typeof ButtonRoute
+  '/carousel': typeof CarouselRoute
   '/checkbox': typeof CheckboxRoute
   '/colors': typeof ColorsRoute
   '/dropdown': typeof DropdownRoute
   '/fonts': typeof FontsRoute
   '/icons': typeof IconsRoute
+  '/image': typeof ImageRoute
+  '/infotooltip': typeof InfotooltipRoute
   '/input': typeof InputRoute
+  '/popover': typeof PopoverRoute
   '/positionpad': typeof PositionpadRoute
+  '/progress': typeof ProgressRoute
+  '/searchinput': typeof SearchinputRoute
   '/slider': typeof SliderRoute
+  '/table': typeof TableRoute
   '/toast': typeof ToastRoute
   '/togglebutton': typeof TogglebuttonRoute
   '/togglebuttongroup': typeof TogglebuttongroupRoute
@@ -130,16 +210,26 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/alert': typeof AlertRoute
+  '/animations': typeof AnimationsRoute
   '/autocomplete': typeof AutocompleteRoute
+  '/badge': typeof BadgeRoute
   '/button': typeof ButtonRoute
+  '/carousel': typeof CarouselRoute
   '/checkbox': typeof CheckboxRoute
   '/colors': typeof ColorsRoute
   '/dropdown': typeof DropdownRoute
   '/fonts': typeof FontsRoute
   '/icons': typeof IconsRoute
+  '/image': typeof ImageRoute
+  '/infotooltip': typeof InfotooltipRoute
   '/input': typeof InputRoute
+  '/popover': typeof PopoverRoute
   '/positionpad': typeof PositionpadRoute
+  '/progress': typeof ProgressRoute
+  '/searchinput': typeof SearchinputRoute
   '/slider': typeof SliderRoute
+  '/table': typeof TableRoute
   '/toast': typeof ToastRoute
   '/togglebutton': typeof TogglebuttonRoute
   '/togglebuttongroup': typeof TogglebuttongroupRoute
@@ -148,48 +238,78 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/alert'
+    | '/animations'
     | '/autocomplete'
+    | '/badge'
     | '/button'
+    | '/carousel'
     | '/checkbox'
     | '/colors'
     | '/dropdown'
     | '/fonts'
     | '/icons'
+    | '/image'
+    | '/infotooltip'
     | '/input'
+    | '/popover'
     | '/positionpad'
+    | '/progress'
+    | '/searchinput'
     | '/slider'
+    | '/table'
     | '/toast'
     | '/togglebutton'
     | '/togglebuttongroup'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/alert'
+    | '/animations'
     | '/autocomplete'
+    | '/badge'
     | '/button'
+    | '/carousel'
     | '/checkbox'
     | '/colors'
     | '/dropdown'
     | '/fonts'
     | '/icons'
+    | '/image'
+    | '/infotooltip'
     | '/input'
+    | '/popover'
     | '/positionpad'
+    | '/progress'
+    | '/searchinput'
     | '/slider'
+    | '/table'
     | '/toast'
     | '/togglebutton'
     | '/togglebuttongroup'
   id:
     | '__root__'
     | '/'
+    | '/alert'
+    | '/animations'
     | '/autocomplete'
+    | '/badge'
     | '/button'
+    | '/carousel'
     | '/checkbox'
     | '/colors'
     | '/dropdown'
     | '/fonts'
     | '/icons'
+    | '/image'
+    | '/infotooltip'
     | '/input'
+    | '/popover'
     | '/positionpad'
+    | '/progress'
+    | '/searchinput'
     | '/slider'
+    | '/table'
     | '/toast'
     | '/togglebutton'
     | '/togglebuttongroup'
@@ -197,16 +317,26 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AlertRoute: typeof AlertRoute
+  AnimationsRoute: typeof AnimationsRoute
   AutocompleteRoute: typeof AutocompleteRoute
+  BadgeRoute: typeof BadgeRoute
   ButtonRoute: typeof ButtonRoute
+  CarouselRoute: typeof CarouselRoute
   CheckboxRoute: typeof CheckboxRoute
   ColorsRoute: typeof ColorsRoute
   DropdownRoute: typeof DropdownRoute
   FontsRoute: typeof FontsRoute
   IconsRoute: typeof IconsRoute
+  ImageRoute: typeof ImageRoute
+  InfotooltipRoute: typeof InfotooltipRoute
   InputRoute: typeof InputRoute
+  PopoverRoute: typeof PopoverRoute
   PositionpadRoute: typeof PositionpadRoute
+  ProgressRoute: typeof ProgressRoute
+  SearchinputRoute: typeof SearchinputRoute
   SliderRoute: typeof SliderRoute
+  TableRoute: typeof TableRoute
   ToastRoute: typeof ToastRoute
   TogglebuttonRoute: typeof TogglebuttonRoute
   TogglebuttongroupRoute: typeof TogglebuttongroupRoute
@@ -221,6 +351,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/alert': {
+      id: '/alert'
+      path: '/alert'
+      fullPath: '/alert'
+      preLoaderRoute: typeof AlertRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/animations': {
+      id: '/animations'
+      path: '/animations'
+      fullPath: '/animations'
+      preLoaderRoute: typeof AnimationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/autocomplete': {
       id: '/autocomplete'
       path: '/autocomplete'
@@ -228,11 +372,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AutocompleteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/badge': {
+      id: '/badge'
+      path: '/badge'
+      fullPath: '/badge'
+      preLoaderRoute: typeof BadgeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/button': {
       id: '/button'
       path: '/button'
       fullPath: '/button'
       preLoaderRoute: typeof ButtonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carousel': {
+      id: '/carousel'
+      path: '/carousel'
+      fullPath: '/carousel'
+      preLoaderRoute: typeof CarouselRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checkbox': {
@@ -270,11 +428,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IconsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/image': {
+      id: '/image'
+      path: '/image'
+      fullPath: '/image'
+      preLoaderRoute: typeof ImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/infotooltip': {
+      id: '/infotooltip'
+      path: '/infotooltip'
+      fullPath: '/infotooltip'
+      preLoaderRoute: typeof InfotooltipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/input': {
       id: '/input'
       path: '/input'
       fullPath: '/input'
       preLoaderRoute: typeof InputRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/popover': {
+      id: '/popover'
+      path: '/popover'
+      fullPath: '/popover'
+      preLoaderRoute: typeof PopoverRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/positionpad': {
@@ -284,11 +463,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PositionpadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/progress': {
+      id: '/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof ProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/searchinput': {
+      id: '/searchinput'
+      path: '/searchinput'
+      fullPath: '/searchinput'
+      preLoaderRoute: typeof SearchinputRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/slider': {
       id: '/slider'
       path: '/slider'
       fullPath: '/slider'
       preLoaderRoute: typeof SliderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/table': {
+      id: '/table'
+      path: '/table'
+      fullPath: '/table'
+      preLoaderRoute: typeof TableRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/toast': {
@@ -317,16 +517,26 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AlertRoute: AlertRoute,
+  AnimationsRoute: AnimationsRoute,
   AutocompleteRoute: AutocompleteRoute,
+  BadgeRoute: BadgeRoute,
   ButtonRoute: ButtonRoute,
+  CarouselRoute: CarouselRoute,
   CheckboxRoute: CheckboxRoute,
   ColorsRoute: ColorsRoute,
   DropdownRoute: DropdownRoute,
   FontsRoute: FontsRoute,
   IconsRoute: IconsRoute,
+  ImageRoute: ImageRoute,
+  InfotooltipRoute: InfotooltipRoute,
   InputRoute: InputRoute,
+  PopoverRoute: PopoverRoute,
   PositionpadRoute: PositionpadRoute,
+  ProgressRoute: ProgressRoute,
+  SearchinputRoute: SearchinputRoute,
   SliderRoute: SliderRoute,
+  TableRoute: TableRoute,
   ToastRoute: ToastRoute,
   TogglebuttonRoute: TogglebuttonRoute,
   TogglebuttongroupRoute: TogglebuttongroupRoute,

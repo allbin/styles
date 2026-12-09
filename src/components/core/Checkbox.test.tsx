@@ -79,4 +79,95 @@ describe('CheckBox', () => {
     expect(checkbox).not.toBeChecked();
     expect(onCheckedChange).not.toHaveBeenCalled();
   });
+
+  it('shows an error without leaking it onto the checkbox', () => {
+    renderWithProviders(
+      <CheckBox id="terms" label="Accept terms" error="Must be accepted" />,
+    );
+
+    const checkbox = screen.getByRole('checkbox', { name: 'Accept terms' });
+    expect(checkbox).not.toHaveAttribute('error');
+    expect(checkbox).toHaveAttribute('aria-invalid', 'true');
+    expect(checkbox).toHaveAccessibleDescription('Must be accepted');
+    expect(screen.getByRole('alert')).toHaveTextContent('Must be accepted');
+  });
+
+  it('is described by its description and the caller', () => {
+    renderWithProviders(
+      <>
+        <CheckBox
+          id="news"
+          label="Newsletter"
+          description="Once a month"
+          aria-describedby="extra"
+        />
+        <p id="extra">Unsubscribe any time</p>
+      </>,
+    );
+
+    expect(
+      screen.getByRole('checkbox', { name: 'Newsletter' }),
+    ).toHaveAccessibleDescription('Once a month Unsubscribe any time');
+  });
+
+  it("calls the caller's onKeyDown and still toggles from the keyboard", async () => {
+    const onKeyDown = vi.fn();
+    const { user } = renderWithProviders(
+      <CheckBox id="terms" label="Accept terms" onKeyDown={onKeyDown} />,
+    );
+
+    const checkbox = screen.getByRole('checkbox', { name: 'Accept terms' });
+    checkbox.focus();
+    await user.keyboard(' ');
+
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
+    expect(checkbox).toBeChecked();
+  });
+
+  it('lets the caller cancel the keyboard toggle', async () => {
+    const { user } = renderWithProviders(
+      <CheckBox
+        id="terms"
+        label="Accept terms"
+        onKeyDown={(event) => event.preventDefault()}
+      />,
+    );
+
+    const checkbox = screen.getByRole('checkbox', { name: 'Accept terms' });
+    checkbox.focus();
+    await user.keyboard('{Enter}');
+
+    expect(checkbox).not.toBeChecked();
+  });
+
+  it('shows the indeterminate state and checks from it', async () => {
+    const onCheckedChange = vi.fn();
+    const { user } = renderWithProviders(
+      <CheckBox
+        id="all"
+        label="Select all"
+        checked="indeterminate"
+        onCheckedChange={onCheckedChange}
+      />,
+    );
+
+    const checkbox = screen.getByRole('checkbox', { name: 'Select all' });
+    expect(checkbox).toBePartiallyChecked();
+    expect(checkbox).toHaveAttribute('data-state', 'indeterminate');
+
+    await user.click(checkbox);
+    expect(onCheckedChange).toHaveBeenCalledWith(true);
+  });
+
+  it('gives its tooltip an id of its own', async () => {
+    const { user } = renderWithProviders(
+      <CheckBox id="terms" label="Accept terms" toolTip="Read them first" />,
+    );
+
+    await user.hover(screen.getByRole('checkbox', { name: 'Accept terms' }));
+    const tooltip = await screen.findByRole('tooltip');
+
+    expect(tooltip).toHaveAttribute('id', 'terms-tooltip');
+    expect(document.getElementById('terms')).toHaveRole('checkbox');
+  });
 });

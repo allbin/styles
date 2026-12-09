@@ -394,6 +394,73 @@ const Colors: React.FC = () => {
         <div className="size-10 bg-text-900/10" />
         <div className="size-10 bg-text-950/10" />
       </div>
+      <h2>Status</h2>
+      <p>
+        success, warning and danger are aliases of the green, yellow and red
+        ramps, so they follow the theme with them. Put text on their fill with
+        contrast-success, contrast-warning and contrast-danger.
+      </p>
+      <div className="grid grid-cols-12 text-sm">
+        <span></span>
+        <span>0</span>
+        <span>100</span>
+        <span>200</span>
+        <span>300</span>
+        <span>400</span>
+        <span>500</span>
+        <span>600</span>
+        <span>700</span>
+        <span>800</span>
+        <span>900</span>
+        <span>950</span>
+        success
+        <div className="size-10 bg-success-50" />
+        <div className="size-10 bg-success-100" />
+        <div className="size-10 bg-success-200" />
+        <div className="size-10 bg-success-300" />
+        <div className="size-10 bg-success-400" />
+        <div className="size-10 bg-success-500" />
+        <div className="size-10 bg-success-600" />
+        <div className="size-10 bg-success-700" />
+        <div className="size-10 bg-success-800" />
+        <div className="size-10 bg-success-900" />
+        <div className="size-10 bg-success-950" />
+        warning
+        <div className="size-10 bg-warning-50" />
+        <div className="size-10 bg-warning-100" />
+        <div className="size-10 bg-warning-200" />
+        <div className="size-10 bg-warning-300" />
+        <div className="size-10 bg-warning-400" />
+        <div className="size-10 bg-warning-500" />
+        <div className="size-10 bg-warning-600" />
+        <div className="size-10 bg-warning-700" />
+        <div className="size-10 bg-warning-800" />
+        <div className="size-10 bg-warning-900" />
+        <div className="size-10 bg-warning-950" />
+        danger
+        <div className="size-10 bg-danger-50" />
+        <div className="size-10 bg-danger-100" />
+        <div className="size-10 bg-danger-200" />
+        <div className="size-10 bg-danger-300" />
+        <div className="size-10 bg-danger-400" />
+        <div className="size-10 bg-danger-500" />
+        <div className="size-10 bg-danger-600" />
+        <div className="size-10 bg-danger-700" />
+        <div className="size-10 bg-danger-800" />
+        <div className="size-10 bg-danger-900" />
+        <div className="size-10 bg-danger-950" />
+      </div>
+      <div className="flex gap-2 text-sm">
+        <span className="rounded-md bg-success-500 px-3 py-1 text-contrast-success">
+          Success
+        </span>
+        <span className="rounded-md bg-warning-500 px-3 py-1 text-contrast-warning">
+          Warning
+        </span>
+        <span className="rounded-md bg-danger-600 px-3 py-1 text-contrast-danger">
+          Danger
+        </span>
+      </div>
     </div>
   );
 };

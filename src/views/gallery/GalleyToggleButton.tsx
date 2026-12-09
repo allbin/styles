@@ -10,12 +10,13 @@ const GalleryToggleButton: React.FC = () => {
         <div className="text-sm leading-6 font-semibold">Button with icon</div>
         <ToggleButton
           id="button-icon"
+          aria-label="Bus"
           value={toggled}
           onToggle={() => {
             setToggled(!toggled);
           }}
         >
-          <IconBus className="size-6" />
+          <IconBus className="size-6" aria-hidden="true" />
         </ToggleButton>
       </div>
       <div className="flex flex-col gap-2">
@@ -27,7 +28,7 @@ const GalleryToggleButton: React.FC = () => {
             setToggled(!toggled);
           }}
         >
-          <div className="text-xl">Bus</div>
+          <span className="text-xl">Bus</span>
         </ToggleButton>
       </div>
       <div className="flex flex-col gap-2">
@@ -42,8 +43,8 @@ const GalleryToggleButton: React.FC = () => {
             setToggled(!toggled);
           }}
         >
-          <IconBus className="size-6" />
-          <div className="text-xl">Bus</div>
+          <IconBus className="size-6" aria-hidden="true" />
+          <span className="text-xl">Bus</span>
         </ToggleButton>
       </div>
       <div className="flex flex-col gap-2">
@@ -59,8 +60,8 @@ const GalleryToggleButton: React.FC = () => {
             setToggled(!toggled);
           }}
         >
-          <IconBus className="size-6" />
-          <div className="text-xl">Bus</div>
+          <IconBus className="size-6" aria-hidden="true" />
+          <span className="text-xl">Bus</span>
         </ToggleButton>
       </div>
     </div>

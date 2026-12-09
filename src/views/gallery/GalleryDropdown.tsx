@@ -5,6 +5,7 @@ import {
   Dropdown,
 } from '@/components/core/Dropdown';
 import Button from '@/components/core/Button';
+import { IconMail, IconMessage, IconSmartphoneDevice } from '@/icons';
 
 const GalleryDropdown: React.FC = () => {
   const dropdownCategoryData: OptionsProps[] = [
@@ -37,10 +38,26 @@ const GalleryDropdown: React.FC = () => {
     { id: '7', label: 'Remove all items', color: 'red' },
   ];
 
+  const dropdownIconData: OptionsProps[] = [
+    { id: 'email', label: 'Email', icon: <IconMail className="size-5" /> },
+    { id: 'sms', label: 'SMS', icon: <IconMessage className="size-5" /> },
+    {
+      id: 'push',
+      label: 'Push notification',
+      description: 'Sent to the app',
+      icon: <IconSmartphoneDevice className="size-5" />,
+    },
+  ];
+
   const selectedValue: OptionsType = {
     id: '1',
     label: 'Apple',
   };
+
+  const [clearableValue, setClearableValue] =
+    React.useState<OptionsType | null>(selectedValue);
+  const [inlineErrorValue, setInlineErrorValue] =
+    React.useState<OptionsType | null>(null);
 
   return (
     <div>
@@ -195,6 +212,45 @@ const GalleryDropdown: React.FC = () => {
           onValueChange={(value) => {
             console.log('Selected: ', value);
           }}
+        />
+      </div>
+      <h3>Options with icons</h3>
+      <div className="mb-8 flex flex-col gap-2 rounded-md border border-gray-300 p-4">
+        <Dropdown
+          id="dropdown-18"
+          placeholder="Icon shown in the list and in the field"
+          options={dropdownIconData}
+          onValueChange={(value) => {
+            console.log('Selected: ', value);
+          }}
+        />
+      </div>
+      <h3>Clearable</h3>
+      <div className="mb-8 flex flex-col gap-2 rounded-md border border-gray-300 p-4">
+        <Dropdown
+          id="dropdown-19"
+          placeholder="Pick again or use the X to clear"
+          clearable
+          value={clearableValue}
+          options={dropdownData}
+          onValueChange={setClearableValue}
+        />
+        <span className="text-sm text-text-700">
+          Value: {clearableValue ? clearableValue.label : 'null'}
+        </span>
+      </div>
+      <h3>Inline error</h3>
+      <div className="mb-8 flex flex-col gap-2 rounded-md border border-gray-300 p-4 pb-8">
+        <Dropdown
+          id="dropdown-20"
+          placeholder="Error shown below the field until a value is picked"
+          clearable
+          errorDisplay="inline"
+          error={!inlineErrorValue}
+          errorMessage="Pick an option"
+          value={inlineErrorValue}
+          options={dropdownData}
+          onValueChange={setInlineErrorValue}
         />
       </div>
       <h3>Dropdown exemple</h3>

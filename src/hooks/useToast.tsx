@@ -1,39 +1,47 @@
 import { toast as t, ToastOptions, Id } from 'react-toastify';
 import { ToastMsg, ToastMsgProps } from '../components/core/Toast';
 import {
-  CheckCircleIcon,
-  ExclamationTriangleIcon,
-  InformationCircleIcon,
-  XCircleIcon,
-} from '@heroicons/react/24/outline';
+  IconCheckCircle,
+  IconExclamationTriangle,
+  IconInfoCircle,
+  IconXMarkCircle,
+} from '@/icons';
 import { Spinner } from '../components/core/Spinner';
 
 const icons = {
-  success: <CheckCircleIcon className="size-7" />,
-  error: <XCircleIcon className="size-7" />,
-  info: <InformationCircleIcon className="size-7" />,
-  warning: <ExclamationTriangleIcon className="size-7" />,
+  success: <IconCheckCircle className="size-7" aria-hidden="true" />,
+  error: <IconXMarkCircle className="size-7" aria-hidden="true" />,
+  info: <IconInfoCircle className="size-7" aria-hidden="true" />,
+  warning: <IconExclamationTriangle className="size-7" aria-hidden="true" />,
   pending: <Spinner className="mx-0.5 mt-0.5 size-6" />,
   default: undefined,
 };
+
+// react-toastify gives every toast role="alert" by default, which interrupts
+// the screen reader. Only errors need that; the rest are polite status messages.
 const defaultToast = (props: ToastMsgProps, options?: ToastOptions): Id =>
   t(<ToastMsg {...props} icon={props.icon ?? icons.default} />, {
+    role: 'status',
     ...options,
   });
 const successToast = (props: ToastMsgProps, options?: ToastOptions): Id =>
   t.success(<ToastMsg {...props} icon={props.icon ?? icons.success} />, {
+    role: 'status',
     ...options,
   });
 const infoToast = (props: ToastMsgProps, options?: ToastOptions): Id =>
   t.info(<ToastMsg {...props} icon={props.icon ?? icons.info} />, {
+    role: 'status',
     ...options,
   });
 const warningToast = (props: ToastMsgProps, options?: ToastOptions): Id =>
   t.warning(<ToastMsg {...props} icon={props.icon ?? icons.warning} />, {
+    role: 'status',
     ...options,
   });
 const errorToast = (props: ToastMsgProps, options?: ToastOptions): Id =>
   t.error(<ToastMsg {...props} icon={props.icon ?? icons.error} />, {
+    role: 'alert',
     ...options,
     autoClose: options?.autoClose || false,
   });
@@ -58,6 +66,7 @@ const promiseToast = <TData = unknown,>(
             />
           );
         },
+        role: 'status',
       },
       success: {
         render() {
@@ -68,6 +77,7 @@ const promiseToast = <TData = unknown,>(
             />
           );
         },
+        role: 'status',
       },
       error: {
         render() {
@@ -75,6 +85,7 @@ const promiseToast = <TData = unknown,>(
             <ToastMsg {...props.error} icon={props.error.icon ?? icons.error} />
           );
         },
+        role: 'alert',
       },
     },
     options,
