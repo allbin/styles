@@ -150,6 +150,41 @@ describe('Button', () => {
     errors.mockRestore();
   });
 
+  it('keeps a slotted <button> from submitting a form, and gives an <a> no type', async () => {
+    const onSubmit = vi.fn((e: React.FormEvent) => e.preventDefault());
+    const { user } = renderWithProviders(
+      <form onSubmit={onSubmit}>
+        <Button asChild>
+          <button>Slotted</button>
+        </Button>
+        <Button asChild>
+          <a href="/docs">Docs</a>
+        </Button>
+      </form>,
+    );
+
+    const button = screen.getByRole('button', { name: 'Slotted' });
+    expect(button).toHaveAttribute('type', 'button');
+    await user.click(button);
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(screen.getByRole('link', { name: 'Docs' })).not.toHaveAttribute(
+      'type',
+    );
+  });
+
+  it('passes an explicit type to a slotted element', () => {
+    renderWithProviders(
+      <Button asChild type="submit">
+        <button>Save</button>
+      </Button>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute(
+      'type',
+      'submit',
+    );
+  });
+
   it('adds rel="noopener noreferrer" to an href opening a new tab', () => {
     renderWithProviders(
       <>

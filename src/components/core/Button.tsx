@@ -43,7 +43,7 @@ const Button = React.forwardRef<
       icon = false,
       startIcon,
       endIcon,
-      type = 'button',
+      type: typeProp,
       loading = false,
       round = false,
       asChild = false,
@@ -61,6 +61,7 @@ const Button = React.forwardRef<
     ref,
   ) => {
     const isDisabled = loading || !!props.disabled;
+    const type = typeProp ?? 'button';
 
     const buttonClassNames = cn(
       buttonVariants({
@@ -176,6 +177,14 @@ const Button = React.forwardRef<
     }
 
     if (asChild) {
+      // A slotted <button> defaults to type="button" like a plain Button, so
+      // it doesn't submit an enclosing form; other elements (an <a>, a router
+      // Link) only get a type the caller passed explicitly.
+      const slotType =
+        typeProp ??
+        (React.isValidElement(children) && children.type === 'button'
+          ? 'button'
+          : undefined);
       // Slottable marks the caller's element, so the props are merged onto it
       // and the icons and spinner are rendered inside it.
       return (
@@ -187,6 +196,7 @@ const Button = React.forwardRef<
           className={buttonClassNames}
           {...stateProps}
           {...(isDisabled ? { disabled: true } : {})}
+          {...(slotType ? { type: slotType } : {})}
         >
           {tooltip}
           {spinner}
