@@ -2,6 +2,7 @@ import { cn } from '@/helpers/classnames';
 import React from 'react';
 import { Tooltip } from 'react-tooltip';
 import Button from '@/components/core/Button';
+import { Spinner } from '@/components/core/Spinner';
 
 export interface ToggleButtonOption {
   value: string;
@@ -62,8 +63,12 @@ const ToggleButtonGroup: React.FC<ToggleButtonGroupProps> = ({
             key={option.value}
             aria-pressed={selected}
             aria-label={option.label ? undefined : option.tooltip}
-            loading={loading}
-            disabled={disabled || isLoading}
+            // Not Button's `loading` or native `disabled` while a change is
+            // pending: a natively disabled button drops keyboard focus to
+            // <body>. onClick ignores clicks instead.
+            aria-disabled={isLoading || undefined}
+            aria-busy={loading || undefined}
+            disabled={disabled}
             className={cn(
               // Joined into one bar with a primary border; stretched to the
               // tallest option rather than Button's h-min.
@@ -73,10 +78,11 @@ const ToggleButtonGroup: React.FC<ToggleButtonGroupProps> = ({
               // grey one, also while loading. Pointer events stay on so the
               // tooltip still shows on a disabled option.
               'disabled:pointer-events-auto disabled:cursor-default disabled:border-primary-500 disabled:text-primary-600 disabled:hover:bg-background-50',
+              'aria-disabled:cursor-default aria-disabled:hover:bg-background-50',
               disabled &&
                 'bg-background-300 opacity-50 disabled:hover:bg-background-300',
               selected &&
-                'bg-primary-500 text-contrast-primary hover:bg-primary-400 disabled:text-contrast-primary disabled:hover:bg-primary-500',
+                'bg-primary-500 text-contrast-primary hover:bg-primary-400 disabled:text-contrast-primary disabled:hover:bg-primary-500 aria-disabled:hover:bg-primary-500',
               className,
             )}
             onClick={() => {
@@ -86,11 +92,15 @@ const ToggleButtonGroup: React.FC<ToggleButtonGroupProps> = ({
             }}
           >
             <span className="flex grow items-center justify-center gap-1">
-              {/* Button shows its spinner in place of the icon. */}
-              {option.icon && !loading && (
-                <span className="flex" aria-hidden="true">
-                  {option.icon}
-                </span>
+              {/* The spinner takes the pending option's icon's place. */}
+              {loading ? (
+                <Spinner style={{ color: 'unset' }} className="size-5" />
+              ) : (
+                option.icon && (
+                  <span className="flex" aria-hidden="true">
+                    {option.icon}
+                  </span>
+                )
               )}
               {option.label && (
                 <span className={option.labelClassName}>{option.label}</span>

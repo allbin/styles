@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import React from 'react';
 import { screen } from '@testing-library/react';
 import { renderWithProviders } from '@/test/render';
 import ToggleButton from './ToggleButton';
@@ -116,8 +117,10 @@ describe('ToggleButtonGroup', () => {
 
     const left = screen.getByRole('button', { name: 'Left' });
     const center = screen.getByRole('button', { name: /Center/ });
-    expect(left).toBeDisabled();
-    expect(center).toBeDisabled();
+    // Blocked with aria-disabled, not native disabled, so focus stays put.
+    expect(left).toHaveAttribute('aria-disabled', 'true');
+    expect(center).toHaveAttribute('aria-disabled', 'true');
+    expect(left).toBeEnabled();
     expect(center).toHaveAttribute('aria-busy', 'true');
     expect(left).not.toHaveAttribute('aria-busy');
     expect(center).toContainElement(screen.getByRole('status'));
@@ -130,6 +133,40 @@ describe('ToggleButtonGroup', () => {
     await user.click(left);
     await user.click(center);
     expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('keeps keyboard focus on the option while its change is pending', async () => {
+    const Pending: React.FC = () => {
+      const [value, setValue] = React.useState('left');
+      const [loadingValue, setLoadingValue] = React.useState<string>();
+      return (
+        <ToggleButtonGroup
+          id="align-pending"
+          aria-label="Alignment"
+          options={[
+            { value: 'left', label: 'Left' },
+            { value: 'center', label: 'Center' },
+          ]}
+          value={value}
+          loadingValue={loadingValue}
+          onChange={(next) => {
+            setLoadingValue(next);
+            setValue(next);
+          }}
+        />
+      );
+    };
+    const { user } = renderWithProviders(<Pending />);
+
+    const center = screen.getByRole('button', { name: 'Center' });
+    center.focus();
+    await user.keyboard(' ');
+
+    expect(center).toHaveAttribute('aria-busy', 'true');
+    // Browsers move focus to <body> when the focused button becomes natively
+    // disabled; jsdom doesn't, so check that it stays enabled.
+    expect(center).toBeEnabled();
+    expect(center).toHaveFocus();
   });
 
   it("applies an option's labelClassName to its label", () => {
