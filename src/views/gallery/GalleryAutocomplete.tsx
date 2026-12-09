@@ -71,6 +71,22 @@ const countryOptions: AutocompleteOption[] = [
   'Switzerland',
 ].map((country) => ({ value: country.toLowerCase(), label: country }));
 
+// Enough options that rendering every match would be slow and hard to scan.
+const streetOptions: AutocompleteOption[] = Array.from(
+  { length: 2000 },
+  (_, index) => {
+    const street = [
+      'Storgatan',
+      'Kungsgatan',
+      'Drottninggatan',
+      'Östra Hamngatan',
+      'Södra Vägen',
+    ][index % 5];
+    const number = Math.floor(index / 5) + 1;
+    return { value: `${index}`, label: `${street} ${number}` };
+  },
+);
+
 const GalleryAutocomplete: React.FC = () => {
   const [fruit, setFruit] = React.useState('');
   const [preselected, setPreselected] = React.useState('orange');
@@ -87,6 +103,8 @@ const GalleryAutocomplete: React.FC = () => {
   const [search, setSearch] = React.useState('');
   const [freeSolo, setFreeSolo] = React.useState('');
   const [contact, setContact] = React.useState('');
+  const [clearable, setClearable] = React.useState('orange');
+  const [street, setStreet] = React.useState('');
 
   return (
     <div>
@@ -206,7 +224,7 @@ const GalleryAutocomplete: React.FC = () => {
         <Autocomplete
           id="autocomplete-13"
           placeholder="Option box is 120px high"
-          optionsContainerHeight="120px"
+          optionsContainerHeight={120}
           options={countryOptions}
           value={shortList}
           onValueChange={setShortList}
@@ -239,6 +257,32 @@ const GalleryAutocomplete: React.FC = () => {
         <span className="text-sm text-text-700">
           Value: {freeSolo || '(empty)'}
         </span>
+      </div>
+      <h3>Clearable</h3>
+      <div className="mb-8 flex flex-col gap-2 rounded-md border border-primary-200 p-4">
+        <Autocomplete
+          id="autocomplete-17"
+          placeholder="The X empties the field"
+          options={fruitOptions}
+          clearable
+          value={clearable}
+          onValueChange={setClearable}
+        />
+        <span className="text-sm text-text-700">
+          Value: {clearable || '(empty)'}
+        </span>
+      </div>
+      <h3>Limited number of visible options</h3>
+      <div className="mb-8 flex flex-col gap-2 rounded-md border border-primary-200 p-4">
+        <Autocomplete
+          id="autocomplete-18"
+          placeholder="2000 streets, at most 50 shown (try “sodra 12”)"
+          options={streetOptions}
+          maxVisibleOptions={50}
+          clearable
+          value={street}
+          onValueChange={setStreet}
+        />
       </div>
       <h3>Autocomplete example</h3>
       <div className="mb-8 flex w-full flex-row gap-2 rounded-md border border-primary-200 p-4 py-10">
