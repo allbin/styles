@@ -1,6 +1,7 @@
 import * as React from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { cn } from '../../helpers/classnames';
+import { ListPlacementContainerContext } from '@/contexts/ListPlacementContainerContext';
 
 const Dialog = DialogPrimitive.Root;
 
@@ -11,7 +12,7 @@ const DialogPortal = DialogPrimitive.Portal;
 const DialogClose = DialogPrimitive.Close;
 
 const DialogOverlay = React.forwardRef<
-  React.ElementRef<typeof DialogPrimitive.Overlay>,
+  React.ComponentRef<typeof DialogPrimitive.Overlay>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Overlay
@@ -23,32 +24,26 @@ const DialogOverlay = React.forwardRef<
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
 const DialogContent = React.forwardRef<
-  React.ElementRef<typeof DialogPrimitive.Content>,
+  React.ComponentRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
 >(({ className, children, ...props }, ref) => (
   <DialogPortal>
-    <DialogOverlay
-      style={{
-        background: 'rgba(0 0 0 / 0.5)',
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        display: 'grid',
-        placeItems: 'center',
-        overflowY: 'auto',
-      }}
-    >
+    {/* The overlay scrolls, so a dialog taller than the viewport stays
+        reachable; its padding is the only gutter around the dialog. */}
+    <DialogOverlay className="grid place-items-center overflow-y-auto px-4 py-8">
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
-          'm-4 size-auto min-w-fit rounded-lg border bg-background-50 p-6 shadow-lg duration-200',
+          'size-auto min-w-fit rounded-lg border bg-background-50 p-6 shadow-lg',
           className,
         )}
         {...props}
       >
-        {children}
+        {/* The dialog sits above the page, so popup lists inside it measure
+            against the viewport rather than a page container around it. */}
+        <ListPlacementContainerContext.Provider value={null}>
+          {children}
+        </ListPlacementContainerContext.Provider>
       </DialogPrimitive.Content>
     </DialogOverlay>
   </DialogPortal>
@@ -81,7 +76,7 @@ const DialogFooter = ({
 DialogFooter.displayName = 'DialogFooter';
 
 const DialogTitle = React.forwardRef<
-  React.ElementRef<typeof DialogPrimitive.Title>,
+  React.ComponentRef<typeof DialogPrimitive.Title>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
@@ -93,12 +88,12 @@ const DialogTitle = React.forwardRef<
 DialogTitle.displayName = DialogPrimitive.Title.displayName;
 
 const DialogDescription = React.forwardRef<
-  React.ElementRef<typeof DialogPrimitive.Description>,
+  React.ComponentRef<typeof DialogPrimitive.Description>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn('text-base', className)}
+    className={cn('text-base text-text-700', className)}
     {...props}
   />
 ));

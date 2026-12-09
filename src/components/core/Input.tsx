@@ -51,9 +51,9 @@ const inputVariants = cva(
 
 /**
  * WebKit/Blink's UA stylesheet adds ~1px of vertical padding to the shadow-DOM
- * fields of temporal inputs, making `type="date"` render 2px taller (26px inner
- * height) than the other input types (24px). Zeroing that padding—and letting
- * the spin button size itself—keeps the date input the same height as the rest.
+ * fields of temporal inputs, making `type="date"` and `type="datetime-local"`
+ * render 2px taller (26px inner height) than the other input types (24px). Zeroing that padding—and letting
+ * the spin button size itself—keeps them the same height as the rest.
  */
 const dateInputResetClasses = [
   '[&::-webkit-datetime-edit]:p-0',
@@ -68,6 +68,28 @@ const dateInputResetClasses = [
   '[&::-webkit-datetime-edit-millisecond-field]:p-0',
   '[&::-webkit-datetime-edit-meridiem-field]:p-0',
   '[&::-webkit-inner-spin-button]:h-auto',
+].join(' ');
+
+const temporalTypes = ['date', 'datetime-local'];
+/** Types rendered as an <input>; `multiline` renders a textarea. */
+const inputTypes = ['text', 'email', 'tel', 'number', ...temporalTypes];
+
+/**
+ * An adornment lets clicks through to the field, so clicking an icon focuses
+ * it, but buttons and links in it (a clear button, a show-password toggle)
+ * stay clickable.
+ */
+const adornmentClasses = [
+  'pointer-events-none',
+  '[&_a]:pointer-events-auto',
+  '[&_button]:pointer-events-auto',
+  'absolute',
+  'inset-y-0',
+  'flex',
+  'items-center',
+  'text-text-700',
+  'group-focus-within:text-text-900',
+  'group-hover:text-text-800',
 ].join(' ');
 
 export interface BaseInputProps
@@ -102,7 +124,8 @@ type InputTypesProps =
     }
   | {
       type: 'number';
-      value?: number;
+      /** A string covers a cleared or half-typed field (`''`, `'-'`, `'1.'`). */
+      value?: number | string;
       min?: number;
       max?: number;
       resize?: never;
@@ -127,21 +150,25 @@ type InputTypesProps =
       maxLength?: number;
     }
   | {
-      type: 'date';
+      /** `value`, `min` and `max` are `yyyy-MM-dd` for date and
+       * `yyyy-MM-ddTHH:mm` for datetime-local. */
+      type: 'date' | 'datetime-local';
       value?: string;
       min?: string;
       max?: string;
       resize?: never;
-      rows?: number;
-      maxRows?: number;
-      minRows?: number;
+      rows?: never;
+      maxRows?: never;
+      minRows?: never;
       startAdornment?: never;
       endAdornment?: never;
       maxLength?: never;
     };
 
 type InputIdLabelProps =
-  { id?: string; label?: never } | { id: string; label: string };
+  | { id?: string; label?: never }
+  // A node rather than a string so a label can hold e.g. a link or an icon.
+  | { id: string; label: React.ReactNode };
 
 type InputProps = BaseInputProps & InputTypesProps & InputIdLabelProps;
 
@@ -177,6 +204,10 @@ const Input = React.forwardRef<
   ) => {
     const errorId = id ? `${id}-error` : undefined;
     const helperTextId = id ? `${id}-helper` : undefined;
+    // The tooltip gets its own id: sharing the field's id would put two
+    // elements with that id in the document while it shows, and `label[for]`
+    // and getElementById would then find the tooltip instead of the field.
+    const tooltipId = id ? `${id}-tooltip` : undefined;
     const describedBy =
       [error && errorId, helperText && helperTextId, externalDescribedBy]
         .filter(Boolean)
@@ -185,12 +216,12 @@ const Input = React.forwardRef<
     return (
       <div
         className="group relative grow"
-        data-tooltip-id={id}
+        data-tooltip-id={tooltipId}
         data-tooltip-content={error ? error : toolTip}
         data-tooltip-variant={error ? 'error' : 'dark'}
       >
-        {id ? (
-          <Tooltip id={id} delayShow={300} delayHide={1} opacity={1} />
+        {tooltipId ? (
+          <Tooltip id={tooltipId} delayShow={300} delayHide={1} opacity={1} />
         ) : null}
         {label && (
           <label
@@ -206,8 +237,8 @@ const Input = React.forwardRef<
                 <span className="sr-only">
                   {' '}
                   <FormattedMessage
-                    id="formElement.requiredFieldHint"
-                    defaultMessage="(obligatoriskt fält)"
+                    id="input.required_field_hint"
+                    defaultMessage="(required field)"
                   />
                 </span>
               </>
@@ -216,11 +247,11 @@ const Input = React.forwardRef<
         )}
         <div className="relative grow rounded-md">
           {startAdornment && (
-            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-text-700 group-focus-within:text-text-900 group-hover:text-text-800">
+            <div className={cn(adornmentClasses, 'left-0 pl-3')}>
               {startAdornment}
             </div>
           )}
-          {['text', 'email', 'tel', 'number', 'date'].includes(type) && (
+          {inputTypes.includes(type) && (
             <input
               id={id}
               className={cn(
@@ -230,7 +261,7 @@ const Input = React.forwardRef<
                 className,
                 startAdornment && 'pl-10',
                 endAdornment && 'pr-10',
-                type === 'date' && dateInputResetClasses,
+                temporalTypes.includes(type) && dateInputResetClasses,
               )}
               type={type}
               disabled={disabled}
@@ -276,7 +307,7 @@ const Input = React.forwardRef<
             />
           )}
           {endAdornment && (
-            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-text-700 group-focus-within:text-text-900 group-hover:text-text-800">
+            <div className={cn(adornmentClasses, 'right-0 pr-3')}>
               {endAdornment}
             </div>
           )}

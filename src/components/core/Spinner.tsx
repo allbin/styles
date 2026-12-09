@@ -17,7 +17,8 @@ export const Spinner: React.FC<{
       style={style}
       role="status"
       aria-label={formatMessage({
-        defaultMessage: 'Laddar',
+        id: 'spinner.loading',
+        defaultMessage: 'Loading',
       })}
     >
       <circle

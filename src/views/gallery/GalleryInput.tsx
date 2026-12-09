@@ -1,11 +1,16 @@
 import React from 'react';
 import Input from '@/components/core/Input';
 import Button from '@/components/core/Button';
-import { FaceSmileIcon, TrashIcon } from '@heroicons/react/24/solid';
+import IconButton from '@/components/core/IconButton';
+import { IconSearch, IconTrash, IconXmark } from '@/icons';
+import { IconEmoji } from '@allbin/icons';
 
 const GalleryInput: React.FC = () => {
   const [textValue, setTextValue] = React.useState('This contains a value');
-  const [numberValue, setNumberValue] = React.useState(100);
+  // A string while the field is cleared or half-typed ('', '-', '1.').
+  const [numberValue, setNumberValue] = React.useState<number | string>(100);
+  const [search, setSearch] = React.useState('Buses');
+  const [startsAt, setStartsAt] = React.useState('2026-12-09T10:30');
 
   return (
     <div>
@@ -27,18 +32,18 @@ const GalleryInput: React.FC = () => {
           error={textValue === 'error' ? 'input error' : undefined}
         />
         <Input placeholder="This is a placeholder" />
-        <Input startAdornment={<FaceSmileIcon className="size-5" />} />
-        <Input endAdornment={<FaceSmileIcon className="size-5" />} />
+        <Input startAdornment={<IconEmoji className="size-5" />} />
+        <Input endAdornment={<IconEmoji className="size-5" />} />
         <Input
-          startAdornment={<FaceSmileIcon className="size-5" />}
-          endAdornment={<TrashIcon className="size-5" />}
+          startAdornment={<IconEmoji className="size-5" />}
+          endAdornment={<IconTrash className="size-5" />}
         />
         <Input
           type="number"
-          placeholder="Type error to see error message"
+          placeholder="Number (can be cleared)"
           value={numberValue}
           onChange={(e) => {
-            setNumberValue(Number(e.target.value));
+            setNumberValue(e.target.value);
           }}
         />
         <Input
@@ -47,9 +52,57 @@ const GalleryInput: React.FC = () => {
           placeholder="Hover to see tooltip"
         />
       </div>
-      <h3>Labels</h3>
+      <h3>Clickable adornments</h3>
+      <div className="mb-8 flex flex-col gap-2 rounded-md border border-primary-200 p-4">
+        {/* Icons let clicks through to the field; buttons and links in an
+            adornment stay clickable. */}
+        <Input
+          aria-label="Search"
+          placeholder="Search"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          startAdornment={<IconSearch className="size-5" />}
+          endAdornment={
+            search ? (
+              <IconButton
+                variant="ghost"
+                size="sm"
+                icon={<IconXmark />}
+                aria-label="Clear search"
+                onClick={() => setSearch('')}
+              />
+            ) : undefined
+          }
+        />
+      </div>
+      <h3>Date and time</h3>
       <div className="mb-8 flex flex-col gap-2 rounded-md border border-primary-200 p-4 pt-10">
+        <div className="flex flex-row gap-2">
+          <Input id="date-1" label="Date" type="date" />
+          <Input
+            id="datetime-1"
+            label="Starts at (datetime-local)"
+            type="datetime-local"
+            min="2026-01-01T00:00"
+            value={startsAt}
+            onChange={(e) => setStartsAt(e.target.value)}
+          />
+          <Input id="text-beside-dates" label="Text (same height)" />
+        </div>
+      </div>
+      <h3>Labels</h3>
+      <div className="mb-8 flex flex-col gap-10 rounded-md border border-primary-200 p-4 pt-10">
         <Input id="id-1" label="This is a label with absolute position" />
+        <Input
+          id="id-node-label"
+          label={
+            <>
+              Phone{' '}
+              <span className="font-normal text-text-700">(optional)</span>
+            </>
+          }
+          type="tel"
+        />
       </div>
       <h3>Helper Text</h3>
       <div className="mb-8 flex flex-col gap-2 rounded-md border border-primary-200 p-4 pb-10">

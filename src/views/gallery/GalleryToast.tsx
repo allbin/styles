@@ -1,8 +1,7 @@
-import { FaceSmileIcon, HandThumbUpIcon } from '@heroicons/react/24/solid';
 import Button from '@/components/core/Button';
 import { toast } from '../../hooks/useToast';
-import { CloudArrowUpIcon } from '@heroicons/react/24/outline';
-import { IconEmojiTalkingAngry } from '@allbin/icons';
+import { IconCloudUpload } from '@/icons';
+import { IconEmoji, IconEmojiTalkingAngry, IconThumbsUp } from '@allbin/icons';
 
 const GalleryToast = () => {
   return (
@@ -28,7 +27,7 @@ const GalleryToast = () => {
         onClick={() =>
           toast.info({
             title: 'Toast info!!',
-            icon: <FaceSmileIcon className="size-12" />,
+            icon: <IconEmoji className="size-12" />,
           })
         }
       >
@@ -46,6 +45,51 @@ const GalleryToast = () => {
       </Button>
       <Button onClick={() => toast.warning({ title: 'Toast warning!!' })}>
         Warning toast
+      </Button>
+      <Button
+        onClick={() =>
+          toast.warning(
+            {
+              title: 'A new version is available',
+              description: 'Reload the page to use it.',
+              action: (
+                <Button
+                  variant="filled"
+                  size="sm"
+                  onClick={() => window.location.reload()}
+                >
+                  Reload
+                </Button>
+              ),
+            },
+            { autoClose: false, toastId: 'gallery-reload' },
+          )
+        }
+      >
+        Warning toast with an action (Reload button, no autoClose)
+      </Button>
+      <Button
+        onClick={() => {
+          const id = toast(
+            {
+              title: 'Item deleted',
+              action: (
+                <Button
+                  size="sm"
+                  onClick={() => {
+                    toast.dismiss(id);
+                    toast.success({ title: 'Item restored' });
+                  }}
+                >
+                  Undo
+                </Button>
+              ),
+            },
+            { autoClose: 8000 },
+          );
+        }}
+      >
+        Toast with an Undo action
       </Button>
       <Button
         onClick={() =>
@@ -143,11 +187,11 @@ const GalleryToast = () => {
           toast.promise(resolveAfter3Sec, {
             pending: {
               title: 'Pending promise...',
-              icon: <CloudArrowUpIcon className="size-7" />,
+              icon: <IconCloudUpload className="size-7" />,
             },
             success: {
               title: 'Promise resolved successfully!',
-              icon: <HandThumbUpIcon className="size-7" />,
+              icon: <IconThumbsUp className="size-7" />,
             },
             error: {
               title: 'Promise failed to resolve!',
@@ -166,11 +210,11 @@ const GalleryToast = () => {
           toast.promise(resolveAfter3Sec, {
             pending: {
               title: 'Pending promise...',
-              icon: <CloudArrowUpIcon className="size-7" />,
+              icon: <IconCloudUpload className="size-7" />,
             },
             success: {
               title: 'Promise resolved successfully!',
-              icon: <HandThumbUpIcon className="size-7" />,
+              icon: <IconThumbsUp className="size-7" />,
             },
             error: {
               title: 'Promise failed to resolve!',
