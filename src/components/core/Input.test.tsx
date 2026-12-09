@@ -24,11 +24,7 @@ describe('Input', () => {
     const input = screen.getByRole('textbox', { name: /Email/ });
     expect(input).toBeRequired();
     expect(input).toHaveAttribute('aria-required', 'true');
-    // The Swedish text once locale-config has `input.required_field_hint`,
-    // the English default message until then.
-    expect(
-      screen.getByText(/^\((obligatoriskt fält|required field)\)$/),
-    ).toHaveClass('sr-only');
+    expect(screen.getByText('(obligatoriskt fält)')).toHaveClass('sr-only');
   });
 
   it('announces an error and links it to the field instead of the helper text', () => {

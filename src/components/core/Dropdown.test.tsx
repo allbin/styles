@@ -334,7 +334,7 @@ describe('Dropdown', () => {
       'aria-multiselectable',
       'true',
     );
-    expect(screen.getByText(/^2 (selected|valda)$/)).toBeInTheDocument();
+    expect(screen.getByText('2 valda')).toBeInTheDocument();
     expect(field).toHaveTextContent('Apple, Cola');
 
     await user.click(screen.getByRole('option', { name: 'Apple' }));
@@ -605,7 +605,7 @@ describe('Dropdown', () => {
   });
 
   describe('clearable', () => {
-    const CLEAR = /Clear selection|Rensa val/;
+    const CLEAR = 'Rensa val';
 
     // Regression for HALLKOLL-PWA-5: clearing must emit null, never undefined.
     it('clears to null when the selected option is picked again', async () => {

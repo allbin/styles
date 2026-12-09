@@ -40,7 +40,7 @@ describe('toast', () => {
 
     await user.click(
       await screen.findByRole('button', {
-        name: /^(Stäng meddelande|Close message)$/,
+        name: 'Stäng meddelande',
       }),
     );
     // Without an animation to wait for, the toast leaves right away.
