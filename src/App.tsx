@@ -1,15 +1,11 @@
-import React, { useContext, useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { RouterProvider } from '@tanstack/react-router';
-import { ThemeCtx } from './contexts/ThemeContext';
-import { cn } from './helpers/classnames';
 import { router } from './router';
 import Toast from './components/core/Toast';
 import { IntlProvider } from 'react-intl';
 import { locales, SupportedLocale } from './locales/locale-config';
 
 const App: React.FC = () => {
-  const [theme] = useContext(ThemeCtx);
-
   const defaultLocale: SupportedLocale = 'sv';
 
   const currentLocale = useMemo<SupportedLocale>(
@@ -33,9 +29,8 @@ const App: React.FC = () => {
       defaultLocale="sv"
       messages={locales[currentLocale]}
     >
-      <div
-        className={cn(theme, 'relative min-h-full w-full font-sans font-light')}
-      >
+      {/* ThemeContext puts the theme classes on <html>. */}
+      <div className="relative min-h-full w-full font-sans font-light">
         <div className="relative h-screen w-full overflow-x-hidden bg-background-100 text-text-900">
           <RouterProvider router={router} />
         </div>
