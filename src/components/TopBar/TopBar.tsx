@@ -5,6 +5,8 @@ import Select from '../Select';
 import Input from '../core/Input';
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
 import { useAnimations, type AnimationMode } from '@/stores/animations';
+import AppLauncherView from '@/components/AppLauncher/AppLauncherView';
+import { galleryLauncherItems } from '@/views/gallery/appLauncherFixtures';
 
 const themes = [
   {
@@ -54,6 +56,11 @@ const TopBar: React.FC = () => {
           value={animationMode}
         />
         <Select options={themes} onSelect={(v) => setTheme(v)} value={theme} />
+        <AppLauncherView
+          status="ready"
+          items={galleryLauncherItems}
+          variant="filled"
+        />
         <Profile />
       </div>
     </div>

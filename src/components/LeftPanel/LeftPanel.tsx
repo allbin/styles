@@ -17,6 +17,7 @@ const LeftPanel: React.FC = () => {
         <NavElement to="/animations">Animations</NavElement>
         <span className="mt-3 text-sm font-bold">Components</span>
         <NavElement to="/alert">Alert</NavElement>
+        <NavElement to="/applauncher">AppLauncher</NavElement>
         <NavElement to="/autocomplete">Autocomplete</NavElement>
         <NavElement to="/badge">Badge and Chip</NavElement>
         <NavElement to="/button">Button</NavElement>

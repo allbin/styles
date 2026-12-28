@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AlertRouteImport } from './routes/alert'
 import { Route as AnimationsRouteImport } from './routes/animations'
+import { Route as ApplauncherRouteImport } from './routes/applauncher'
 import { Route as AutocompleteRouteImport } from './routes/autocomplete'
 import { Route as BadgeRouteImport } from './routes/badge'
 import { Route as ButtonRouteImport } from './routes/button'
@@ -47,6 +48,11 @@ const AlertRoute = AlertRouteImport.update({
 const AnimationsRoute = AnimationsRouteImport.update({
   id: '/animations',
   path: '/animations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApplauncherRoute = ApplauncherRouteImport.update({
+  id: '/applauncher',
+  path: '/applauncher',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AutocompleteRoute = AutocompleteRouteImport.update({
@@ -159,6 +165,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/alert': typeof AlertRoute
   '/animations': typeof AnimationsRoute
+  '/applauncher': typeof ApplauncherRoute
   '/autocomplete': typeof AutocompleteRoute
   '/badge': typeof BadgeRoute
   '/button': typeof ButtonRoute
@@ -185,6 +192,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/alert': typeof AlertRoute
   '/animations': typeof AnimationsRoute
+  '/applauncher': typeof ApplauncherRoute
   '/autocomplete': typeof AutocompleteRoute
   '/badge': typeof BadgeRoute
   '/button': typeof ButtonRoute
@@ -212,6 +220,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/alert': typeof AlertRoute
   '/animations': typeof AnimationsRoute
+  '/applauncher': typeof ApplauncherRoute
   '/autocomplete': typeof AutocompleteRoute
   '/badge': typeof BadgeRoute
   '/button': typeof ButtonRoute
@@ -240,6 +249,7 @@ export interface FileRouteTypes {
     | '/'
     | '/alert'
     | '/animations'
+    | '/applauncher'
     | '/autocomplete'
     | '/badge'
     | '/button'
@@ -266,6 +276,7 @@ export interface FileRouteTypes {
     | '/'
     | '/alert'
     | '/animations'
+    | '/applauncher'
     | '/autocomplete'
     | '/badge'
     | '/button'
@@ -292,6 +303,7 @@ export interface FileRouteTypes {
     | '/'
     | '/alert'
     | '/animations'
+    | '/applauncher'
     | '/autocomplete'
     | '/badge'
     | '/button'
@@ -319,6 +331,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AlertRoute: typeof AlertRoute
   AnimationsRoute: typeof AnimationsRoute
+  ApplauncherRoute: typeof ApplauncherRoute
   AutocompleteRoute: typeof AutocompleteRoute
   BadgeRoute: typeof BadgeRoute
   ButtonRoute: typeof ButtonRoute
@@ -363,6 +376,13 @@ declare module '@tanstack/react-router' {
       path: '/animations'
       fullPath: '/animations'
       preLoaderRoute: typeof AnimationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/applauncher': {
+      id: '/applauncher'
+      path: '/applauncher'
+      fullPath: '/applauncher'
+      preLoaderRoute: typeof ApplauncherRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/autocomplete': {
@@ -519,6 +539,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AlertRoute: AlertRoute,
   AnimationsRoute: AnimationsRoute,
+  ApplauncherRoute: ApplauncherRoute,
   AutocompleteRoute: AutocompleteRoute,
   BadgeRoute: BadgeRoute,
   ButtonRoute: ButtonRoute,
