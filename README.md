@@ -38,7 +38,7 @@ npm install @allbin/ui
    <AppLauncher authApiUrl={authApiUrl} currentApplicationId={applicationId} />;
    ```
 
-   It lists the applications from auth-api's `GET /applications`, read with the AllAuth session cookie. Each one links to its home page as set in AllAuth; one the user cannot sign in to is shown locked. `currentApplicationId` is optional: without it, the current application is the one whose home page the current address is under.
+   It lists the applications from auth-api's `GET /applications`, read with the AllAuth session cookie, once per page load. Each one links to its home page as set in AllAuth; one the user cannot sign in to is shown locked. `currentApplicationId` is optional: without it, the current application is the one whose home page the current address is under. An application that changes user without loading the page again calls `resetLauncherApps()` to fetch the list for the new user.
 
 The popover is rendered on `<body>`, so the theme class (`dark`) has to be on `<html>` or `<body>` for it to follow the theme.
 
@@ -57,9 +57,9 @@ Install the tarball, not the folder: a linked folder brings its own copy of Reac
 
 ### Releases
 
-Merging to `master` publishes. The `Publish @allbin/ui` workflow builds the package and publishes the next patch version, unless the build is the same as the latest release (a change to the gallery alone publishes nothing). For a change that needs a new minor or major version, raise `version` in `package.json` in the same pull request.
+Merging to `master` publishes, and only `master` is published, also when the workflow is started by hand. The `Publish @allbin/ui` workflow builds the package and publishes the next patch version, unless the build is the same as the latest release (a change to the gallery alone publishes nothing). For a change that needs a new minor or major version, raise `version` in `package.json` in the same pull request.
 
-The workflow uses npm trusted publishing, so there is no token. It needs setting up once on npmjs.com, by someone with rights to the `@allbin` scope: publish the first version by hand (`npm run build:lib && npm publish --access public`), then add this repo and `release.yaml` as a trusted publisher in the package's settings.
+The workflow uses npm trusted publishing, so there is no token. It needs setting up once on npmjs.com, by someone with rights to the `@allbin` scope: publish the first version by hand (`npm run build:lib && npm publish --access public`), then add this repo, `release.yaml` and the environment `npm` as a trusted publisher in the package's settings. In this repo's settings, restrict the `npm` environment to the `master` branch, so that a branch that edits the workflow still cannot publish.
 
 ## Developing
 

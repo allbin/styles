@@ -1,8 +1,10 @@
 // Decides what the publish workflow releases, after `npm run build:lib`.
 //
-// Prints `publish=true|false` and `version=x.y.z` for $GITHUB_OUTPUT.
+// Prints `publish=true|false` and `version=x.y.z` for $GITHUB_OUTPUT. The
+// version is the one to publish, or the release the build already equals when
+// there is nothing to publish.
 //
-// The version is the one in package.json, with the patch number raised past
+// The version to publish is the one in package.json, with the patch number raised past
 // what is already published for the same major.minor. So a merge needs no
 // version bump of its own; raise the major or minor in package.json for a
 // change that needs one.
@@ -102,5 +104,7 @@ if (process.argv[1] === import.meta.filename) {
   const publish =
     latest === undefined || !sameAsRelease(`${pkg.name}@${latest}`);
   console.log(`publish=${publish}`);
-  console.log(`version=${nextVersion(pkg.version, published)}`);
+  console.log(
+    `version=${publish ? nextVersion(pkg.version, published) : latest}`,
+  );
 }
