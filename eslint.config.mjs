@@ -9,7 +9,7 @@ import tseslint from 'typescript-eslint';
 
 export default defineConfig(
   {
-    ignores: ['dist/**', 'postcss.config.cjs', 'prettier.config.cjs'],
+    ignores: ['dist/**', 'lib/**', 'postcss.config.cjs', 'prettier.config.cjs'],
   },
   {
     files: ['**/*.{ts,tsx}'],
