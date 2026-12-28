@@ -1,0 +1,67 @@
+name: Publish @allbin/ui
+
+# Publishes the npm package on every merge to master that changes it. The
+# version is picked by scripts/release-version.mjs, and nothing is published
+# when the build is the same as the latest release.
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "src/**"
+      - "scripts/release-version.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - "vite.lib.config.mts"
+      - "tsconfig*.json"
+      - ".github/workflows/release.yaml"
+  workflow_dispatch:
+
+permissions:
+  # To push the release tag.
+  contents: write
+  # npm trusted publishing: the registry accepts this workflow's identity, so
+  # there is no npm token to store or rotate.
+  id-token: write
+
+# One release at a time, so two merges never pick the same version.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+          cache: npm
+      # Trusted publishing needs npm 11.5.1 or later.
+      - name: Update npm
+        run: npm install -g npm@latest
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        run: npm test -- --run
+      - name: Build the package
+        run: npm run build:lib
+      - name: Pick the version
+        id: release
+        run: node scripts/release-version.mjs >> "$GITHUB_OUTPUT"
+      - name: Publish
+        if: steps.release.outputs.publish == 'true'
+        run: |
+          npm version "${{ steps.release.outputs.version }}" --no-git-tag-version --allow-same-version
+          npm publish --access public
+      - name: Tag the release
+        if: steps.release.outputs.publish == 'true'
+        run: |
+          git tag "v${{ steps.release.outputs.version }}"
+          git push origin "v${{ steps.release.outputs.version }}"
