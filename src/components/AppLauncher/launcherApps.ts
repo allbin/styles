@@ -111,7 +111,8 @@ export function toLauncherItems(
         name: app.name,
         description: app.description,
         iconUrl: getLauncherIconUrl(authApiUrl, app),
-        href: app.access ? app.home_uri : undefined,
+        // Never an empty link: an application without a home page has none.
+        href: (app.access && app.home_uri) || undefined,
         current,
         // The user is in the current application, whatever `access` says.
         locked: !app.access && !current,
@@ -124,7 +125,7 @@ export function toLauncherItems(
       if (item.locked) {
         return !hideLocked;
       }
-      return item.href !== undefined;
+      return !!item.href;
     })
     .sort((a, b) =>
       a.name.localeCompare(b.name, 'sv', { sensitivity: 'base' }),

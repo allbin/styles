@@ -16,7 +16,10 @@ export type {
   LauncherItem,
   LauncherItemOptions,
 } from './components/AppLauncher/launcherApps';
-export { useLauncherApps } from './components/AppLauncher/useLauncherApps';
+export {
+  resetLauncherApps,
+  useLauncherApps,
+} from './components/AppLauncher/useLauncherApps';
 export type {
   LauncherAppsState,
   LauncherStatus,

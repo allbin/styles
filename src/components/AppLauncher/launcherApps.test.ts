@@ -82,6 +82,18 @@ describe('toLauncherItems', () => {
     expect(items.map((item) => item.name)).toEqual(['Beta']);
   });
 
+  it('leaves out an application whose home page is empty', () => {
+    const items = toLauncherItems(
+      [
+        app({ name: 'Alfa', home_uri: '' }),
+        app({ name: 'Beta', home_uri: null as unknown as undefined }),
+        app({ name: 'Gamma' }),
+      ],
+      { authApiUrl, location: '' },
+    );
+    expect(items.map((item) => item.name)).toEqual(['Gamma']);
+  });
+
   it('never locks the current application', () => {
     const [item] = toLauncherItems([app({ name: 'Alfa', access: false })], {
       authApiUrl,

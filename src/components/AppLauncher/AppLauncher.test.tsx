@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import { renderWithProviders } from '@/test/render';
 import AppLauncher from './AppLauncher';
 import AppLauncherView from './AppLauncherView';
 import type { LauncherApp, LauncherItem } from './launcherApps';
-import { clearLauncherAppsCache } from './useLauncherApps';
+import { resetLauncherApps } from './useLauncherApps';
 
 const item = (
   overrides: Partial<LauncherItem> & { name: string },
@@ -201,7 +201,7 @@ describe('AppLauncher', () => {
   ];
 
   beforeEach(() => {
-    clearLauncherAppsCache();
+    resetLauncherApps();
   });
 
   afterEach(() => {
@@ -247,6 +247,44 @@ describe('AppLauncher', () => {
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalled());
     expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it('fetches again for every launcher after a reset', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => apps })
+      .mockResolvedValue({
+        ok: true,
+        json: async () => [
+          {
+            ...apps[0],
+            id: 'd',
+            name: 'Delta',
+            home_uri: 'https://delta.example.com/',
+          },
+          apps[1],
+        ],
+      });
+    vi.stubGlobal('fetch', fetchMock);
+
+    const { user } = renderWithProviders(
+      <AppLauncher authApiUrl="https://auth.example.com" />,
+    );
+    await user.click(screen.getByRole('button', { name: 'Appar' }));
+    expect(
+      await screen.findByRole('link', { name: 'Beta' }),
+    ).toBeInTheDocument();
+
+    // The application changed user without loading the page again.
+    act(() => resetLauncherApps());
+
+    expect(
+      await screen.findByRole('link', { name: 'Delta' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: 'Beta' }),
+    ).not.toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
   it('fetches again on retry after a failure', async () => {

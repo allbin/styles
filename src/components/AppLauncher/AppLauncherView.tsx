@@ -113,7 +113,7 @@ const Item: React.FC<{ item: LauncherItem }> = ({ item }) => {
       href={item.href}
       aria-current={item.current ? 'page' : undefined}
       // Without a home page the current application has nowhere to link to.
-      disabled={item.href === undefined}
+      disabled={!item.href}
       className={cn(
         rowClassName,
         item.current &&
