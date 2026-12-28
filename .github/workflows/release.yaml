@@ -1,0 +1,117 @@
+name: Publish @allbin/ui
+
+# Publishes the npm package on every merge to master that changes it. The
+# version is picked by scripts/release-version.mjs, and nothing is published
+# when the build is the same as the latest release.
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "src/**"
+      - "scripts/release-version.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - "vite.lib.config.mts"
+      - "tsconfig*.json"
+      - ".github/workflows/release.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One release at a time, so two merges never pick the same version.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  # Installs the dependencies and runs their scripts, so it gets no permission
+  # to publish or to push.
+  build:
+    # A run started by hand can pick any branch; only master is published.
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        run: npm test -- --run
+      - name: Build the package
+        run: npm run build:lib
+      - name: Keep the build for the publish job
+        uses: actions/upload-artifact@v4
+        with:
+          name: lib
+          path: lib
+          if-no-files-found: error
+
+  # Publishes the build as it is. Nothing from node_modules runs here.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    # Named in the trusted publisher settings on npmjs.com. Restrict it to
+    # master in the repo's settings, so a branch that edits this workflow
+    # still cannot publish.
+    environment: npm
+    permissions:
+      # To push the release tag.
+      contents: write
+      # npm trusted publishing: the registry accepts this workflow's identity,
+      # so there is no npm token to store or rotate.
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - name: Check that npm supports trusted publishing
+        run: |
+          node -e "
+            const [major, minor, patch] = process.argv[1].split('.').map(Number);
+            const ok = major > 11 || (major === 11 && (minor > 5 || (minor === 5 && patch >= 1)));
+            if (!ok) {
+              console.error('npm ' + process.argv[1] + ' is too old for trusted publishing, which needs 11.5.1');
+              process.exit(1);
+            }
+          " "$(npm --version)"
+      - name: Get the build
+        uses: actions/download-artifact@v4
+        with:
+          name: lib
+          path: lib
+      - name: Pick the version
+        id: release
+        run: node scripts/release-version.mjs >> "$GITHUB_OUTPUT"
+      - name: Publish
+        if: steps.release.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          npm version "$VERSION" --no-git-tag-version --allow-same-version
+          npm publish --access public --ignore-scripts
+      # Also when nothing was published: the version is then the release this
+      # build equals, so a run that published but failed to tag is repaired by
+      # running it again.
+      - name: Tag the release
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" > /dev/null; then
+            echo "v$VERSION is already tagged"
+          else
+            git tag "v$VERSION"
+            git push origin "v$VERSION"
+          fi

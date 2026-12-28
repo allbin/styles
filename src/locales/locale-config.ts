@@ -57,6 +57,14 @@ export const locales: Record<SupportedLocale, Record<string, string>> = {
     'position_pad.bottom': 'Nere',
     'position_pad.bottom_right': 'Nere till höger',
 
+    // AppLauncher messages
+    'app_launcher.label': 'Appar',
+    'app_launcher.loading': 'Hämtar appar',
+    'app_launcher.current': 'Du är här',
+    'app_launcher.no_access': 'Ingen åtkomst',
+    'app_launcher.error': 'Apparna kunde inte hämtas.',
+    'app_launcher.retry': 'Försök igen',
+
     // TopBar messages
     'topbar.profile': 'Profil',
   },
@@ -116,6 +124,14 @@ export const locales: Record<SupportedLocale, Record<string, string>> = {
     'position_pad.bottom_left': 'Bottom left',
     'position_pad.bottom': 'Bottom',
     'position_pad.bottom_right': 'Bottom right',
+
+    // AppLauncher messages
+    'app_launcher.label': 'Apps',
+    'app_launcher.loading': 'Loading apps',
+    'app_launcher.current': 'You are here',
+    'app_launcher.no_access': 'No access',
+    'app_launcher.error': 'The apps could not be loaded.',
+    'app_launcher.retry': 'Try again',
 
     // TopBar messages
     'topbar.profile': 'Profile',

@@ -23,6 +23,8 @@ import {
   TbUpload,
   TbWallet,
   TbLockOpen,
+  TbLock,
+  TbGridDots,
   TbLogout2,
   TbExternalLink,
   TbArrowsMinimize,
@@ -115,6 +117,10 @@ export const IconMoreVert = TbDotsVertical;
 export const IconSettings = FiSettings;
 
 export const IconUnlock = TbLockOpen;
+
+export const IconLock = TbLock;
+
+export const IconApps = TbGridDots;
 
 export const IconExternalLink = TbExternalLink;
 
