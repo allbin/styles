@@ -92,7 +92,12 @@ export function sameAsRelease(spec) {
     run(npm, ['pack', spec, '--pack-destination', temp]);
     const tarball = fs.readdirSync(temp).find((name) => name.endsWith('.tgz'));
     run('tar', ['-xzf', tarball], { cwd: temp });
-    return fingerprint(path.join(temp, 'package')) === fingerprint(root);
+    const release = path.join(temp, 'package');
+    // A release published without its build (0.1.0 was) equals no build.
+    if (!fs.existsSync(path.join(release, 'lib'))) {
+      return false;
+    }
+    return fingerprint(release) === fingerprint(root);
   } finally {
     fs.rmSync(temp, { recursive: true, force: true });
   }
