@@ -1,6 +1,6 @@
 {
   "name": "@allbin/ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Allbin's shared UI components, and the style guide and gallery they are developed in.",
   "license": "ISC",
   "repository": {
